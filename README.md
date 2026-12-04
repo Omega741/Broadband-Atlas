@@ -2,6 +2,10 @@
 
 **A 3D globe of where US homes and businesses still lack wired 100/20 Mbps broadband, built entirely from free, public data.**
 
+![Broadband Atlas: the globe zooms into the US, flies to Nebraska showing broadband gaps and Spectrum/Cox coverage, then zooms into Lincoln where individual address points appear](docs/media/broadband-atlas.webp)
+
+<sub>Opening view → Nebraska gaps (red) with Spectrum (blue) and Cox (orange) coverage → address points in Lincoln.</sub>
+
 Broadband Atlas puts FCC broadband availability data on an interactive 3D globe. Each hexagon shows how many locations in that small area are served, partly served, or left out, and which cable providers report coverage there. Zoom in far enough and the individual address points appear along the streets, each colored by its area's status.
 
 > Data so far: **Nebraska** (FCC Broadband Data Collection, June 2026 release). More states are added by running the pipeline for them.
