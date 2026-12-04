@@ -4892,5 +4892,14 @@
   "Cox coverage": "כיסוי Cox",
   "Broadband": "פס רחב",
   "Search places, addresses and layers on the map": "חפשו מקומות, כתובות ושכבות במפה",
-  "Search places, addresses, layers…  ·  > for commands": "חפשו מקומות, כתובות ושכבות… · > לפקודות"
+  "Search places, addresses, layers…  ·  > for commands": "חפשו מקומות, כתובות ושכבות… · > לפקודות",
+  "Addresses (zoom in)": "כתובות (התקרבו)",
+  "Gap: no wired 100/20 Mbps": "פער: אין 100/20 Mbps קווי",
+  "Partly served": "מכוסה חלקית",
+  "Served": "מכוסה",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "היכן שבתים ועסקים בארה״ב עדיין חסרים פס רחב קווי של 100/20 Mbps, ממופה מנתונים ציבוריים חינמיים.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "כל משושה הוא כמה בלוקים. התקרבו כדי לראות כתובות בודדות. נתונים עד כה: נברסקה.",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "מקורות: ‏FCC Broadband Data Collection (יוני 2026) · ‏National Address Database דרך Overture Maps",
+  "Explore Nebraska": "סיירו בנברסקה",
+  "View the whole US": "הצגת כל ארה״ב"
 }

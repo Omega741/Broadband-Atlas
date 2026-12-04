@@ -15,8 +15,8 @@ import { BROADBAND_LAYER_IDS } from './broadbandLayers.js';
 
 export const ATLAS_LAYER_IDS = Object.freeze(
   new Set([
-    ...BROADBAND_LAYER_IDS,             // gaps, Spectrum, Cox, expansion targets
-    'satellites',                       // Starlink and other satellite ISPs
+    ...BROADBAND_LAYER_IDS, // gaps, Spectrum, Cox, expansion targets
+    'satellites', // Starlink and other satellite ISPs
   ]),
 );
 

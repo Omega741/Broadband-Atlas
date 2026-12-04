@@ -545,8 +545,8 @@ export function panelRuntime(config) {
         notice.id = 'status';
         notice.textContent =
           // i18n-ignore: host-panel script, no app catalogs
-          "This panel lost its 3D graphics, likely because other Broadband " +
-          "Atlas panels in this conversation hold them. Use Open in " +
+          'This panel lost its 3D graphics, likely because other Broadband ' +
+          'Atlas panels in this conversation hold them. Use Open in ' +
           'Broadband Atlas above, or show it in a new conversation.';
         document.body.appendChild(notice);
       },
@@ -586,7 +586,7 @@ export function panelRuntime(config) {
     if (started) return;
     started = true;
     // i18n-ignore: host-panel script, no app catalogs
-    say("Loading Broadband Atlas…");
+    say('Loading Broadband Atlas…');
     startApp(url, view, fresh).catch((error) =>
       // i18n-ignore: host-panel script, no app catalogs
       say(`Broadband Atlas could not load here: ${error?.message || error}.`),
@@ -595,9 +595,9 @@ export function panelRuntime(config) {
       if (!ready)
         say(
           // i18n-ignore: see above
-          "Broadband Atlas did not load here" +
+          'Broadband Atlas did not load here' +
             (blocked ? ` (${blocked})` : '') +
-            ". Use Open in Broadband Atlas above.",
+            '. Use Open in Broadband Atlas above.',
         );
     }, config.loadTimeoutMs);
   }
@@ -662,7 +662,7 @@ export function panelRuntime(config) {
     appInfo: {
       name: 'gods-eye-view',
       // i18n-ignore: product name sent to the MCP host
-      title: "Broadband Atlas",
+      title: 'Broadband Atlas',
       version: '1.0.0',
     },
     protocolVersion: config.protocolVersion,
@@ -678,7 +678,7 @@ export function panelRuntime(config) {
     (error) =>
       say(
         // i18n-ignore: host-panel script, no app catalogs
-        "This client did not accept the Broadband Atlas panel" +
+        'This client did not accept the Broadband Atlas panel' +
           (error?.message ? `: ${error.message}` : '.'),
       ),
   );

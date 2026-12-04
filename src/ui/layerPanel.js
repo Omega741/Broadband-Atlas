@@ -43,7 +43,13 @@ const PANEL_GROUPS = [
   // Broadband Atlas layers (src/atlas/broadbandLayers.js) lead the panel.
   {
     label: msg('Broadband'),
-    ids: ['atlas-expansion', 'atlas-gaps', 'atlas-spectrum', 'atlas-cox'],
+    ids: [
+      'atlas-expansion',
+      'atlas-gaps',
+      'atlas-spectrum',
+      'atlas-cox',
+      'atlas-addresses',
+    ],
   },
   {
     label: msg('Movement'),

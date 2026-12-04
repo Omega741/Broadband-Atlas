@@ -32,6 +32,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'atlas-gaps': msg('Broadband gaps (no wired 100/20)'),
   'atlas-spectrum': msg('Spectrum coverage'),
   'atlas-cox': msg('Cox coverage'),
+  'atlas-addresses': msg('Addresses (zoom in)'),
   'telegeography-submarine-cables': msg('Submarine Cables'),
   'local-firms': msg('FIRMS Active Fires'),
   'local-adsb': msg('Local ADS-B'),

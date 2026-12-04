@@ -4674,5 +4674,14 @@
   "Cox coverage": "Cox 覆蓋範圍",
   "Broadband": "寬帶",
   "Search places, addresses and layers on the map": "在地圖上搜索地點、地址和圖層",
-  "Search places, addresses, layers…  ·  > for commands": "搜索地點、地址、圖層…  ·  > 輸入命令"
+  "Search places, addresses, layers…  ·  > for commands": "搜索地點、地址、圖層…  ·  > 輸入命令",
+  "Addresses (zoom in)": "地址（請放大）",
+  "Gap: no wired 100/20 Mbps": "空白：無有線 100/20 Mbps",
+  "Partly served": "部分覆蓋",
+  "Served": "已覆蓋",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "美國仍未接入有線 100/20 Mbps 寬帶的住宅和企業，基於免費公開數據繪製。",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "每個六邊形約為幾個街區。放大可查看單個地址。目前已有數據：內布拉斯加州。",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "來源：FCC Broadband Data Collection（2026 年 6 月）· 經由 Overture Maps 的 National Address Database",
+  "Explore Nebraska": "探索內布拉斯加州",
+  "View the whole US": "查看全美"
 }

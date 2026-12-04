@@ -5001,5 +5001,14 @@
   "Cox coverage": "Покрытие Cox",
   "Broadband": "Широкополосный доступ",
   "Search places, addresses and layers on the map": "Поиск мест, адресов и слоёв на карте",
-  "Search places, addresses, layers…  ·  > for commands": "Поиск мест, адресов, слоёв…  ·  > для команд"
+  "Search places, addresses, layers…  ·  > for commands": "Поиск мест, адресов, слоёв…  ·  > для команд",
+  "Addresses (zoom in)": "Адреса (приблизьте карту)",
+  "Gap: no wired 100/20 Mbps": "Пробел: нет проводного 100/20 Мбит/с",
+  "Partly served": "Частично обслуживается",
+  "Served": "Обслуживается",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "Где дома и предприятия в США всё ещё не имеют проводного широкополосного доступа 100/20 Мбит/с — по бесплатным открытым данным.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "Каждый шестиугольник охватывает несколько кварталов. Приблизьте карту, чтобы увидеть отдельные адреса. Данные пока есть по штату Небраска.",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Источники: FCC Broadband Data Collection (июнь 2026) · National Address Database через Overture Maps",
+  "Explore Nebraska": "Исследовать Небраску",
+  "View the whole US": "Показать все США"
 }

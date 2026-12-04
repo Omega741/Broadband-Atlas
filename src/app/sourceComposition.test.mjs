@@ -39,7 +39,7 @@ test('every acquisition source can be omitted without losing catalog membership'
 
 test('all acquisition sources may be absent, and enable fails before initializing or fetching', async (t) => {
   const actual = catalog({}, t);
-  assert.equal(actual.layers.length, 45); // 41 upstream + 4 Broadband Atlas layers
+  assert.equal(actual.layers.length, 46); // 41 upstream + 5 Broadband Atlas layers
   const manager = new LayerLifecycle(
     {},
     { getSourceAvailability: actual.getSourceAvailability },

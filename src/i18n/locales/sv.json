@@ -4783,5 +4783,14 @@
   "Cox coverage": "Cox-täckning",
   "Broadband": "Bredband",
   "Search places, addresses and layers on the map": "Sök platser, adresser och lager på kartan",
-  "Search places, addresses, layers…  ·  > for commands": "Sök platser, adresser, lager…  ·  > för kommandon"
+  "Search places, addresses, layers…  ·  > for commands": "Sök platser, adresser, lager…  ·  > för kommandon",
+  "Addresses (zoom in)": "Adresser (zooma in)",
+  "Gap: no wired 100/20 Mbps": "Lucka: ingen fast 100/20 Mbit/s",
+  "Partly served": "Delvis täckt",
+  "Served": "Täckt",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "Där hem och företag i USA fortfarande saknar fast bredband på 100/20 Mbit/s, kartlagt med fria öppna data.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "Varje sexhörning motsvarar några kvarter. Zooma in för att se enskilda adresser. Data hittills: Nebraska.",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Källor: FCC Broadband Data Collection (juni 2026) · National Address Database via Overture Maps",
+  "Explore Nebraska": "Utforska Nebraska",
+  "View the whole US": "Visa hela USA"
 }

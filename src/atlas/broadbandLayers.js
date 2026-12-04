@@ -11,6 +11,7 @@
  * availability as of June 2026.
  */
 import { createLocalGeoJsonLayer } from '../data/localGeojsonCore.js';
+import { ADDRESS_LAYER_ID, createAddressLayer } from './addressLayer.js';
 
 const FCC_SOURCE = 'FCC Broadband Map · Jun 2026';
 
@@ -46,13 +47,14 @@ export const BROADBAND_LAYERS = Object.freeze([
   },
 ]);
 
-export const BROADBAND_LAYER_IDS = Object.freeze(
-  BROADBAND_LAYERS.map((layer) => layer.id),
-);
+export const BROADBAND_LAYER_IDS = Object.freeze([
+  ...BROADBAND_LAYERS.map((layer) => layer.id),
+  ADDRESS_LAYER_ID,
+]);
 
 /** Fresh, unstarted layer instances (nothing loads until a layer is enabled). */
 export function createBroadbandLayers(services) {
-  return BROADBAND_LAYERS.map(({ id, file, name, color, icon }) =>
+  const hexLayers = BROADBAND_LAYERS.map(({ id, file, name, color, icon }) =>
     createLocalGeoJsonLayer(
       {
         id,
@@ -63,8 +65,11 @@ export function createBroadbandLayers(services) {
         source: FCC_SOURCE,
         labels: false, // tens of thousands of hexes; the card shows the details
         stems: false, // just the hex fills, no marker on a stick per hex
+        lod: false, // draw every hex in view, not just the closest few hundred
       },
       services,
     ),
   );
+  // Addresses last, so their points draw above the hexes.
+  return [...hexLayers, createAddressLayer(services)];
 }

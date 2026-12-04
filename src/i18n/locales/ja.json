@@ -4674,5 +4674,14 @@
   "Cox coverage": "Cox のカバー範囲",
   "Broadband": "ブロードバンド",
   "Search places, addresses and layers on the map": "地図上の場所・住所・レイヤーを検索",
-  "Search places, addresses, layers…  ·  > for commands": "場所・住所・レイヤーを検索…  ·  > でコマンド"
+  "Search places, addresses, layers…  ·  > for commands": "場所・住所・レイヤーを検索…  ·  > でコマンド",
+  "Addresses (zoom in)": "住所（ズームイン）",
+  "Gap: no wired 100/20 Mbps": "空白地帯：有線100/20 Mbpsなし",
+  "Partly served": "一部提供",
+  "Served": "提供あり",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "米国で有線100/20 Mbpsのブロードバンドがまだ届いていない住宅や事業所を、無料の公開データで地図にしました。",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "六角形1つは数ブロック分です。ズームインすると個々の住所が表示されます。現在のデータ：ネブラスカ州。",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "出典：FCC Broadband Data Collection（2026年6月）· Overture Maps経由のNational Address Database",
+  "Explore Nebraska": "ネブラスカ州を見る",
+  "View the whole US": "米国全体を表示"
 }

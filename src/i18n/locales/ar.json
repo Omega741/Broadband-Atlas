@@ -5219,5 +5219,14 @@
   "Cox coverage": "تغطية Cox",
   "Broadband": "النطاق العريض",
   "Search places, addresses and layers on the map": "ابحث عن الأماكن والعناوين والطبقات على الخريطة",
-  "Search places, addresses, layers…  ·  > for commands": "ابحث عن الأماكن والعناوين والطبقات… · > للأوامر"
+  "Search places, addresses, layers…  ·  > for commands": "ابحث عن الأماكن والعناوين والطبقات… · > للأوامر",
+  "Addresses (zoom in)": "العناوين (قم بالتكبير)",
+  "Gap: no wired 100/20 Mbps": "فجوة: لا يوجد اتصال سلكي بسرعة 100/20 ميغابت/ث",
+  "Partly served": "مخدوم جزئيًا",
+  "Served": "مخدوم",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "أماكن المنازل والشركات في الولايات المتحدة التي لا تزال تفتقر إلى نطاق عريض سلكي بسرعة 100/20 ميغابت/ث، مرسومة من بيانات عامة مجانية.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "يغطي كل سداسي بضعة مربعات سكنية. كبّر الخريطة لرؤية العناوين الفردية. البيانات المتوفرة حتى الآن: نبراسكا.",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "المصادر: ‏FCC Broadband Data Collection (يونيو 2026) · ‏National Address Database عبر Overture Maps",
+  "Explore Nebraska": "استكشف نبراسكا",
+  "View the whole US": "عرض الولايات المتحدة كاملة"
 }

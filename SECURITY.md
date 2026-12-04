@@ -1,6 +1,6 @@
 # Security
 
-God's Eye View is a local-first client for **public** data. It is built for exploration, demos, and learning — not as a hardened production service. This document explains the security model so you can run it safely and report issues responsibly.
+Broadband Atlas (built on God's Eye View) is a local-first client for **public** data. It is built for exploration, demos, and learning — not as a hardened production service. This document explains the security model so you can run it safely and report issues responsibly.
 
 Vite's development file server also denies `.gev-logs/`, `.gev-cache/`, and
 the package checkout's root `dist/` directory. Dependency `dist/` directories
@@ -11,7 +11,7 @@ preview output; never put private artifacts in a public asset directory.
 
 Please report security issues **privately** — do not open a public issue for anything exploitable.
 
-- Use GitHub's [private vulnerability reporting](https://github.com/bilawalsidhu/gods-eye-view/security/advisories/new) (Security tab → "Report a vulnerability"), or
+- Use GitHub's [private vulnerability reporting](https://github.com/Omega741/Broadband-Atlas/security/advisories/new) (Security tab → "Report a vulnerability"), or
 - Reach the maintainer directly via the contact on the GitHub profile.
 
 Include repro steps and impact. We'll acknowledge, investigate, and credit you (if you'd like) once a fix ships.

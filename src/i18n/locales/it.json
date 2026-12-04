@@ -4892,5 +4892,14 @@
   "Cox coverage": "Copertura Cox",
   "Broadband": "Banda larga",
   "Search places, addresses and layers on the map": "Cerca luoghi, indirizzi e livelli sulla mappa",
-  "Search places, addresses, layers…  ·  > for commands": "Cerca luoghi, indirizzi, livelli…  ·  > per i comandi"
+  "Search places, addresses, layers…  ·  > for commands": "Cerca luoghi, indirizzi, livelli…  ·  > per i comandi",
+  "Addresses (zoom in)": "Indirizzi (avvicina lo zoom)",
+  "Gap: no wired 100/20 Mbps": "Lacuna: niente 100/20 Mbps via cavo",
+  "Partly served": "Parzialmente servito",
+  "Served": "Servito",
+  "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "Dove case e aziende negli Stati Uniti non hanno ancora la banda larga via cavo a 100/20 Mbps, mappato con dati pubblici gratuiti.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "Ogni esagono copre qualche isolato. Avvicina lo zoom per vedere i singoli indirizzi. Dati disponibili finora: Nebraska.",
+  "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Fonti: FCC Broadband Data Collection (giugno 2026) · National Address Database tramite Overture Maps",
+  "Explore Nebraska": "Esplora il Nebraska",
+  "View the whole US": "Mostra tutti gli Stati Uniti"
 }

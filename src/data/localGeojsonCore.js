@@ -666,6 +666,12 @@ export function createLocalGeoJsonLayer(
     // Broadband Atlas: false draws polygons without the stem-and-dot marker
     // over each one (thousands of map hexes would otherwise each get one).
     stems = true,
+    // Broadband Atlas: false draws every feature in view instead of the
+    // closest few hundred (the budget suits sparse landmarks, not dense data).
+    lod = true,
+    // Broadband Atlas: true draws points as small ground dots in their
+    // marker-color instead of pin icons (for dense points, with stems off).
+    pointsAsDots = false,
     loadFeatures = null,
     featureColor = null,
     inputFor = defaultInputFor,
@@ -903,6 +909,7 @@ export function createLocalGeoJsonLayer(
 
       const fills = [];
       const lines = [];
+      const groundDots = [];
       const pins = [];
       for (const part of parts) {
         if (part.kind === 'empty') continue;
@@ -980,6 +987,7 @@ export function createLocalGeoJsonLayer(
           part.pinClamped = part.coordinates.length <= 2;
           part.pinPos = { lon, lat };
           const marker = markerOf(style, own.rgba);
+          part.dotColor = marker.color;
           part.pin = pinMaker.pin({
             ...marker,
             symbol: style?.['marker-symbol'],
@@ -1040,6 +1048,8 @@ export function createLocalGeoJsonLayer(
         });
         built.records.push(record);
         if (part.kind === 'polygon') fills.push(fillItem(record));
+        else if (pointsAsDots && part.kind === 'point')
+          groundDots.push(groundDotItem(record));
         else pins.push(pinItem(record));
       }
       sets.fills.set(fills.filter((item) => item.height === 'clampGround'));
@@ -1047,7 +1057,7 @@ export function createLocalGeoJsonLayer(
       sets.lines.set(lines);
       sets.pins.set(pins);
       sets.stems.set(showStems ? built.records.map(stemItem) : []);
-      sets.dots.set(showStems ? built.records.map(dotItem) : []);
+      sets.dots.set(showStems ? built.records.map(dotItem) : groundDots);
     } catch (error) {
       disposeSets(sets);
       throw error;
@@ -1069,12 +1079,16 @@ export function createLocalGeoJsonLayer(
     }
     const fills = [];
     const pins = [];
+    const groundDots = [];
     for (const record of stems) {
       const { kind, pinClamped } = record.part;
       if (!shown.has(record) && (kind !== 'point' || pinClamped)) continue;
       if (kind === 'polygon') fills.push(fillItem(record));
+      else if (pointsAsDots && kind === 'point')
+        groundDots.push(groundDotItem(record));
       else pins.push(pinItem(record));
     }
+    if (groundDots.length) drawn.sets.dots.upsert(groundDots);
     const ground = fills.filter((item) => item.height === 'clampGround');
     const raised = fills.filter((item) => item.height !== 'clampGround');
     if (ground.length) drawn.sets.fills.upsert(ground);
@@ -1490,7 +1504,7 @@ export function createLocalGeoJsonLayer(
             // move; with it, only the ~80 (global) to ~420 (regional)
             // budgeted records do.
             // The horizon test is the same cheap one used below.
-            if (refreshStemGeometry && _stemRecords.length > 0) {
+            if (lod && refreshStemGeometry && _stemRecords.length > 0) {
               const candidates = new Array(_stemRecords.length);
               for (let i = 0; i < _stemRecords.length; i++) {
                 const record = _stemRecords[i];
@@ -1526,12 +1540,16 @@ export function createLocalGeoJsonLayer(
 
             for (let i = 0; i < _stemRecords.length; i++) {
               const record = _stemRecords[i];
-              const isActive = !_lodComputed || _activeLodIds.has(record.id);
+              const isActive =
+                !lod || !_lodComputed || _activeLodIds.has(record.id);
               const isVisible = isActive && inView(record.base);
               if (record.visible !== isVisible) {
                 record.visible = isVisible;
                 shown.add(record);
               }
+              // Without stems there is no stem geometry or ground height to
+              // keep up to date; fills and clamped pins sit on the ground.
+              if (!showStems) continue;
 
               // Records outside the globe-LOD active set carry no visible stem,
               // so skip every per-frame cost for them — geometry trig, the
@@ -1845,6 +1863,19 @@ const stemItem = (record) => ({
   widthPx: STEM_WIDTH_PX,
   mode: '3d',
   style: { kind: 'solid', color: record.rgba },
+  meta: record.carrier,
+  show: record.visible,
+});
+
+/** A point feature drawn as a small dot on the ground (`pointsAsDots`). */
+const groundDotItem = (record) => ({
+  id: record.id,
+  pos: record.part.pinPos,
+  height: 'clampGround',
+  pixelSize: 6,
+  color: record.part.dotColor ?? record.rgba,
+  outlineColor: BLACK,
+  outlineWidth: 1,
   meta: record.carrier,
   show: record.visible,
 });
