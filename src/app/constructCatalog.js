@@ -46,6 +46,10 @@ import { createOsmOverlayLayers } from '../data/osmOverlays.js';
 import { createApplicationStreetLevel } from './layers/streetLevel.js';
 import { createInfrastructureLayers } from '../data/infrastructure.js';
 import { localGeoJsonServices } from './localGeojsonServices.js';
+import {
+  BROADBAND_LAYER_IDS,
+  createBroadbandLayers,
+} from '../atlas/broadbandLayers.js';
 import { createBhoteKoshiEventLayer } from '../data/bhoteKoshiEvent.js';
 import { createBhoteKoshiLocatorLayer } from '../data/bhoteKoshiLocator.js';
 
@@ -57,6 +61,10 @@ const LOCAL_ONLY_LAYER_METADATA = Object.freeze([
   Object.freeze({ id: 'local-adsb', disposition: 'local-only' }),
   // Voice search results belong to this session, like a receiver to this machine.
   Object.freeze({ id: 'osm-places', disposition: 'local-only' }),
+  // Broadband Atlas layers: no share-link tokens reserved for them yet.
+  ...BROADBAND_LAYER_IDS.map((id) =>
+    Object.freeze({ id, disposition: 'local-only' }),
+  ),
 ]);
 
 /** Serialization metadata for every layer the application catalog constructs. */
@@ -251,6 +259,7 @@ export function createApplicationCatalog({
         }),
         ...createOsmOverlayLayers(),
         ...createInfrastructureLayers(localGeoJsonServices),
+        ...createBroadbandLayers(localGeoJsonServices),
         createApplicationCables({ source: sources.cables }),
         createApplicationRail({
           surface,

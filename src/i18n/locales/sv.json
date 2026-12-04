@@ -2864,8 +2864,6 @@
   "Search layers…": "Sök lager…",
   "Search nearby sites": "Sök platser i närheten",
   "Search places": "Sök platser",
-  "Search places, layers and things on the map, or ask GEV": "Sök efter platser, lager och objekt på kartan eller fråga GEV",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "Sök efter platser, lager, flyg… eller fråga GEV · > för kommandon",
   "Search results": "Sökresultat",
   "Search stories": "Sök berättelser",
   "Search stories, places, creators": "Sök berättelser, platser, skapare",
@@ -4778,5 +4776,12 @@
   "⚠️ Not installed": "⚠️ Inte installerad",
   "⚠️ Not renting": "⚠️ Ingen uthyrning",
   "⚠️ Not returning": "⚠️ Ingen återlämning",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} lediga · {docks} platser · {capacity} kap."
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} lediga · {docks} platser · {capacity} kap.",
+  "Expansion targets": "Utbyggnadsmål",
+  "Broadband gaps (no wired 100/20)": "Bredbandsluckor (ingen trådbunden 100/20)",
+  "Spectrum coverage": "Spectrum-täckning",
+  "Cox coverage": "Cox-täckning",
+  "Broadband": "Bredband",
+  "Search places, addresses and layers on the map": "Sök platser, adresser och lager på kartan",
+  "Search places, addresses, layers…  ·  > for commands": "Sök platser, adresser, lager…  ·  > för kommandon"
 }

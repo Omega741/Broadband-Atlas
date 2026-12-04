@@ -2900,8 +2900,6 @@
   "Search layers…": "Пошук шарів…",
   "Search nearby sites": "Шукати обʼєкти поблизу",
   "Search places": "Пошук місць",
-  "Search places, layers and things on the map, or ask GEV": "Шукайте місця, шари й об’єкти на карті або запитайте GEV",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "Шукайте місця, шари, рейси… або запитайте GEV · > для команд",
   "Search results": "Результати пошуку",
   "Search stories": "Пошук історій",
   "Search stories, places, creators": "Пошук історій, місць, авторів",
@@ -4996,5 +4994,12 @@
   "⚠️ Not installed": "⚠️ Не встановлено",
   "⚠️ Not renting": "⚠️ Не видає",
   "⚠️ Not returning": "⚠️ Не приймає",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 вільно {bikes} · місць {docks} · містк. {capacity}"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 вільно {bikes} · місць {docks} · містк. {capacity}",
+  "Expansion targets": "Цілі розширення",
+  "Broadband gaps (no wired 100/20)": "Прогалини широкосмугового доступу (немає дротового 100/20)",
+  "Spectrum coverage": "Покриття Spectrum",
+  "Cox coverage": "Покриття Cox",
+  "Broadband": "Широкосмуговий доступ",
+  "Search places, addresses and layers on the map": "Пошук місць, адрес і шарів на мапі",
+  "Search places, addresses, layers…  ·  > for commands": "Пошук місць, адрес, шарів…  ·  > для команд"
 }

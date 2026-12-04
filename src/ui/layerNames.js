@@ -27,6 +27,11 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'military-awareness': msg('Global Context'),
   'local-datacenters': msg('Datacenters'),
   'local-dams': msg('Dams'),
+  // Broadband Atlas layers (src/atlas/broadbandLayers.js)
+  'atlas-expansion': msg('Expansion targets'),
+  'atlas-gaps': msg('Broadband gaps (no wired 100/20)'),
+  'atlas-spectrum': msg('Spectrum coverage'),
+  'atlas-cox': msg('Cox coverage'),
   'telegeography-submarine-cables': msg('Submarine Cables'),
   'local-firms': msg('FIRMS Active Fires'),
   'local-adsb': msg('Local ADS-B'),

@@ -486,6 +486,11 @@ const layers = [
  * pair belong to a scripted scene and are driven by `control_scene`.
  */
 export const VOICE_OFF_LAYERS = Object.freeze({
+  // Broadband Atlas layers: voice control is hidden in Broadband Atlas.
+  'atlas-expansion': 'Broadband Atlas layer; voice is not used in this app',
+  'atlas-gaps': 'Broadband Atlas layer; voice is not used in this app',
+  'atlas-spectrum': 'Broadband Atlas layer; voice is not used in this app',
+  'atlas-cox': 'Broadband Atlas layer; voice is not used in this app',
   'bhote-koshi-2026': 'scene-driven event layer (control_scene)',
   'bhote-koshi-locator': 'scene-driven event layer (control_scene)',
   // The Realtime prompt is at its 55,500-character budget; voice toggle and

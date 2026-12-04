@@ -2846,8 +2846,6 @@
   "Search layers…": "搜索图层…",
   "Search nearby sites": "搜索附近设施",
   "Search places": "搜索地点",
-  "Search places, layers and things on the map, or ask GEV": "搜索地点、图层和地图上的对象，或向 GEV 提问",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "搜索地点、图层、航班… 或问 GEV · > 输入命令",
   "Search results": "搜索结果",
   "Search stories": "搜索故事",
   "Search stories, places, creators": "搜索故事、地点、创作者",
@@ -4669,5 +4667,12 @@
   "⚠️ Not installed": "⚠️ 未安装",
   "⚠️ Not renting": "⚠️ 暂停租车",
   "⚠️ Not returning": "⚠️ 暂停还车",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 可用 {bikes} · 车桩 {docks} · 容量 {capacity}"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 可用 {bikes} · 车桩 {docks} · 容量 {capacity}",
+  "Expansion targets": "扩展目标",
+  "Broadband gaps (no wired 100/20)": "宽带缺口（无有线 100/20）",
+  "Spectrum coverage": "Spectrum 覆盖范围",
+  "Cox coverage": "Cox 覆盖范围",
+  "Broadband": "宽带",
+  "Search places, addresses and layers on the map": "在地图上搜索地点、地址和图层",
+  "Search places, addresses, layers…  ·  > for commands": "搜索地点、地址、图层…  ·  > 输入命令"
 }

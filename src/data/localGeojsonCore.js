@@ -663,6 +663,9 @@ export function createLocalGeoJsonLayer(
     labels = true,
     labelMax = DEFAULT_LABEL_MAX,
     labelGridPx = DEFAULT_LABEL_GRID_PX,
+    // Broadband Atlas: false draws polygons without the stem-and-dot marker
+    // over each one (thousands of map hexes would otherwise each get one).
+    stems = true,
     loadFeatures = null,
     featureColor = null,
     inputFor = defaultInputFor,
@@ -680,6 +683,7 @@ export function createLocalGeoJsonLayer(
   },
 ) {
   const setPrefix = `${id}:${++layerInstances}`;
+  const showStems = stems;
   /** Builds made so far: each draws under set ids of its own. */
   let builds = 0;
   let anonymousGroups;
@@ -1042,8 +1046,8 @@ export function createLocalGeoJsonLayer(
       sets.raised.set(fills.filter((item) => item.height !== 'clampGround'));
       sets.lines.set(lines);
       sets.pins.set(pins);
-      sets.stems.set(built.records.map(stemItem));
-      sets.dots.set(built.records.map(dotItem));
+      sets.stems.set(showStems ? built.records.map(stemItem) : []);
+      sets.dots.set(showStems ? built.records.map(dotItem) : []);
     } catch (error) {
       disposeSets(sets);
       throw error;
@@ -1059,8 +1063,10 @@ export function createLocalGeoJsonLayer(
   function writeChanges(drawn, moved, shown) {
     if (!moved.size && !shown.size) return;
     const stems = new Set([...moved, ...shown]);
-    drawn.sets.stems.upsert([...stems].map(stemItem));
-    drawn.sets.dots.upsert([...stems].map(dotItem));
+    if (showStems) {
+      drawn.sets.stems.upsert([...stems].map(stemItem));
+      drawn.sets.dots.upsert([...stems].map(dotItem));
+    }
     const fills = [];
     const pins = [];
     for (const record of stems) {

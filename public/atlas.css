@@ -1,0 +1,26 @@
+/*
+ * Broadband Atlas: hide inherited God's Eye View controls we don't use.
+ * Loaded after style.css (index.html). Hiding here instead of deleting the
+ * components keeps upstream code and tests untouched, so upstream updates
+ * still merge cleanly.
+ */
+
+/* Stories button and its "NEW · GEV Stories" popup (Nepal flood, flights radar...) */
+#gev-stories-host,
+
+/* Voice control and AI chat (need OpenAI keys; built around flights/ships).
+   The search box in the same dock stays. */
+#gev-voice-button,
+#gev-chat-button,
+
+/* Timeline (play / real-time / LIVE): FCC data updates twice a year, not live */
+#world-timeline,
+
+/* POWER UP · 13 KEYS WAITING: API keys for layers we hide.
+   The Cesium token for 3D cities goes in .env (CESIUM_ION_TOKEN) instead. */
+#key-setup-chip,
+
+/* Data Library: catalog of extra upstream data packs */
+.data-library-footer {
+  display: none !important;
+}

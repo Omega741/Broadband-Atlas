@@ -2936,8 +2936,6 @@
   "Search layers…": "ابحث في الطبقات…",
   "Search nearby sites": "البحث عن المواقع القريبة",
   "Search places": "البحث عن أماكن",
-  "Search places, layers and things on the map, or ask GEV": "ابحث عن أماكن وطبقات وعناصر على الخريطة، أو اسأل GEV",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "ابحث عن أماكن وطبقات ورحلات جوية… أو اسأل GEV · > للأوامر",
   "Search results": "نتائج البحث",
   "Search stories": "البحث في القصص",
   "Search stories, places, creators": "ابحث في القصص والأماكن والمنشئين",
@@ -5214,5 +5212,12 @@
   "⚠️ Not installed": "⚠️ غير مثبتة",
   "⚠️ Not renting": "⚠️ لا تؤجّر",
   "⚠️ Not returning": "⚠️ لا تستقبل الإرجاع",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 المتاح {bikes} · المرابط {docks} · السعة {capacity}"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 المتاح {bikes} · المرابط {docks} · السعة {capacity}",
+  "Expansion targets": "أهداف التوسعة",
+  "Broadband gaps (no wired 100/20)": "فجوات النطاق العريض (لا يوجد 100/20 سلكي)",
+  "Spectrum coverage": "تغطية Spectrum",
+  "Cox coverage": "تغطية Cox",
+  "Broadband": "النطاق العريض",
+  "Search places, addresses and layers on the map": "ابحث عن الأماكن والعناوين والطبقات على الخريطة",
+  "Search places, addresses, layers…  ·  > for commands": "ابحث عن الأماكن والعناوين والطبقات… · > للأوامر"
 }

@@ -2882,8 +2882,6 @@
   "Search layers…": "חיפוש שכבות…",
   "Search nearby sites": "חיפוש אתרים סמוכים",
   "Search places": "חיפוש מקומות",
-  "Search places, layers and things on the map, or ask GEV": "חפשו מקומות, שכבות ופריטים במפה, או שאלו את GEV",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "חיפוש מקומות, שכבות וטיסות… או שאלה ל‑GEV · > לפקודות",
   "Search results": "תוצאות חיפוש",
   "Search stories": "חיפוש סיפורים",
   "Search stories, places, creators": "חיפוש סיפורים, מקומות, יוצרים",
@@ -4887,5 +4885,12 @@
   "⚠️ Not installed": "⚠️ לא מותקנת",
   "⚠️ Not renting": "⚠️ לא משכירה",
   "⚠️ Not returning": "⚠️ לא מקבלת החזרות",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} זמינים · {docks} עמדות · {capacity} קיבולת"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} זמינים · {docks} עמדות · {capacity} קיבולת",
+  "Expansion targets": "יעדי הרחבה",
+  "Broadband gaps (no wired 100/20)": "פערי פס רחב (ללא 100/20 קווי)",
+  "Spectrum coverage": "כיסוי Spectrum",
+  "Cox coverage": "כיסוי Cox",
+  "Broadband": "פס רחב",
+  "Search places, addresses and layers on the map": "חפשו מקומות, כתובות ושכבות במפה",
+  "Search places, addresses, layers…  ·  > for commands": "חפשו מקומות, כתובות ושכבות… · > לפקודות"
 }

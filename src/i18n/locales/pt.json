@@ -2882,8 +2882,6 @@
   "Search layers…": "Pesquisar camadas…",
   "Search nearby sites": "Buscar locais próximos",
   "Search places": "Pesquisar lugares",
-  "Search places, layers and things on the map, or ask GEV": "Busque lugares, camadas e elementos no mapa ou pergunte ao GEV",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "Busque lugares, camadas, voos… ou pergunte ao GEV · > para comandos",
   "Search results": "Resultados da busca",
   "Search stories": "Buscar histórias",
   "Search stories, places, creators": "Buscar histórias, lugares, criadores",
@@ -4887,5 +4885,12 @@
   "⚠️ Not installed": "⚠️ Não instalada",
   "⚠️ Not renting": "⚠️ Sem aluguel",
   "⚠️ Not returning": "⚠️ Sem devolução",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp. · {docks} vagas · {capacity} cap."
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp. · {docks} vagas · {capacity} cap.",
+  "Expansion targets": "Alvos de expansão",
+  "Broadband gaps (no wired 100/20)": "Lacunas de banda larga (sem 100/20 com fio)",
+  "Spectrum coverage": "Cobertura da Spectrum",
+  "Cox coverage": "Cobertura da Cox",
+  "Broadband": "Banda larga",
+  "Search places, addresses and layers on the map": "Pesquisar lugares, endereços e camadas no mapa",
+  "Search places, addresses, layers…  ·  > for commands": "Pesquisar lugares, endereços, camadas…  ·  > para comandos"
 }

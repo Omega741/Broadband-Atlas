@@ -40,6 +40,11 @@ function lifecycleStateLabel(lifecycleState) {
 
 // Presentation order is independent of catalog registration and startup order.
 const PANEL_GROUPS = [
+  // Broadband Atlas layers (src/atlas/broadbandLayers.js) lead the panel.
+  {
+    label: msg('Broadband'),
+    ids: ['atlas-expansion', 'atlas-gaps', 'atlas-spectrum', 'atlas-cox'],
+  },
   {
     label: msg('Movement'),
     ids: [

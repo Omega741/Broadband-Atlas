@@ -2846,8 +2846,6 @@
   "Search layers…": "レイヤーを検索…",
   "Search nearby sites": "周辺施設を検索",
   "Search places": "場所を検索",
-  "Search places, layers and things on the map, or ask GEV": "場所、レイヤー、マップ上の対象を検索するか、GEVに質問",
-  "Search places, layers, flights… or ask GEV  ·  > for commands": "場所、レイヤー、航空便を検索… またはGEVに質問 · > でコマンド",
   "Search results": "検索結果",
   "Search stories": "ストーリーを検索",
   "Search stories, places, creators": "ストーリー、場所、作成者を検索",
@@ -4669,5 +4667,12 @@
   "⚠️ Not installed": "⚠️ 未設置",
   "⚠️ Not renting": "⚠️ 貸出停止中",
   "⚠️ Not returning": "⚠️ 返却不可",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 貸出可 {bikes}台 · 返却可 {docks}台 · 収容 {capacity}台"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 貸出可 {bikes}台 · 返却可 {docks}台 · 収容 {capacity}台",
+  "Expansion targets": "拡張対象",
+  "Broadband gaps (no wired 100/20)": "ブロードバンド空白地域（有線 100/20 なし）",
+  "Spectrum coverage": "Spectrum のカバー範囲",
+  "Cox coverage": "Cox のカバー範囲",
+  "Broadband": "ブロードバンド",
+  "Search places, addresses and layers on the map": "地図上の場所・住所・レイヤーを検索",
+  "Search places, addresses, layers…  ·  > for commands": "場所・住所・レイヤーを検索…  ·  > でコマンド"
 }
