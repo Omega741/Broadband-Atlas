@@ -1,8 +1,8 @@
 {
   "id": ".",
-  "name": "God's Eye View",
-  "short_name": "God's Eye",
-  "description": "Live spatial intelligence in the browser.",
+  "name": "Broadband Atlas",
+  "short_name": "Broadband Atlas",
+  "description": "3D globe of US broadband coverage gaps from free, open data.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

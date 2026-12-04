@@ -62,7 +62,7 @@ export function keepPanelRendering(
       // would print as [object Object].
       failed = true;
       console.error(
-        "[God's Eye View panel] render error:",
+        "[Broadband Atlas panel] render error:",
         describeError(error),
       );
     }
