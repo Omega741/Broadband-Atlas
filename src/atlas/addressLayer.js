@@ -22,6 +22,7 @@
  */
 import { gridDisk, latLngToCell } from 'h3-js';
 import { createLocalGeoJsonLayer } from '../data/localGeojsonCore.js';
+import { ADDRESS_VIEW_HEIGHT_M } from './addressView.js';
 import { heightsOf } from '../queries/heights.js';
 import { cameraOf } from '../render/rendererOf.js';
 import { parseGeojsonLines } from '../sources/infrastructureData.js';
@@ -33,13 +34,8 @@ export const ADDRESS_MAX_HEIGHT_M = 6_000;
 /** Most points drawn at once; a dense city tile holds up to ~5k. */
 export const ADDRESS_POINT_BUDGET = 30_000;
 /** Rings of neighbour tiles around the centre tile. */
-/**
- * Camera height a click on an address flies to, metres above the ground:
- * the ~1 km-wide rooftop view first set in Omaha (555 m above sea level,
- * ~340 m ground). Same in every state. Also LAYER_FRAMING in
- * ui/entityContextBridge.js.
- */
-export const ADDRESS_CLICK_HEIGHT_M = 215;
+/** Camera height a click on an address flies to (see addressView.js). */
+export const ADDRESS_CLICK_HEIGHT_M = ADDRESS_VIEW_HEIGHT_M;
 const RINGS = 2;
 const CHECK_MS = 400;
 const TILE_CACHE_MAX = 120;

@@ -9,6 +9,8 @@
  */
 
 const ADDRESS_TYPE_MAP = Object.freeze({
+  // Broadband Atlas: a house is an address (framed as one, see addressView.js).
+  house: ['street_address'],
   country: ['country', 'political'],
   nation: ['country', 'political'],
   state: ['administrative_area_level_1', 'political'],

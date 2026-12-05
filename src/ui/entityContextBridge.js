@@ -37,6 +37,10 @@ import { applicationHooksOf } from '../render/applicationHooks.js';
 import { findCamera, findGlobe, rendererOf } from '../render/rendererOf.js';
 import { WORLD_FOCUS_FRAMING } from '../worldFocus.js';
 import { heightsOf } from '../queries/heights.js';
+import {
+  ADDRESS_VIEW_HEIGHT_M,
+  ADDRESS_VIEW_PITCH_DEG,
+} from '../atlas/addressView.js';
 import { t } from '../i18n/index.js';
 import { useContextStore } from './stores/context.js';
 import { useCockpitStore } from './stores/cockpit.js';
@@ -70,8 +74,10 @@ const DEFAULT_RANGE = 8_000;
  * straight down from rooftop height, close enough to see the building.
  */
 const LAYER_FRAMING = Object.freeze({
-  // 215 m above the ground: ADDRESS_CLICK_HEIGHT_M in atlas/addressLayer.js
-  'atlas-addresses': Object.freeze({ rangeM: 215, pitchDeg: -90 }),
+  'atlas-addresses': Object.freeze({
+    rangeM: ADDRESS_VIEW_HEIGHT_M,
+    pitchDeg: ADDRESS_VIEW_PITCH_DEG,
+  }),
 });
 /**
  * Items the camera can follow: their layers follow through the camera port

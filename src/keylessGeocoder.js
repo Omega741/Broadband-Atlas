@@ -92,6 +92,10 @@ const AREA_OSM_KEYS = Object.freeze(
  * @returns {string[]} Google Place Types, possibly empty (a precise place).
  */
 export function photonResultTypes(properties) {
+  // Broadband Atlas: a result with a house number is one address, whatever
+  // OSM area it was mapped as ("210 East Brown Road" comes back as a
+  // residential landuse of type "locality", which framed it as a city).
+  if (String(properties?.housenumber ?? '').trim()) return ['street_address'];
   const key = String(properties?.osm_key || '');
   const value = String(properties?.osm_value || '');
   const tag = `${key}=${value}`;

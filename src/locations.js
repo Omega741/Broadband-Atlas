@@ -18,6 +18,10 @@ import { CITY_POIS } from './cityPois.js';
 import { fromDegrees, toRadians } from './geo/index.js';
 import { heightsOf } from './queries/heights.js';
 import { cameraOf } from './render/rendererOf.js';
+import {
+  ADDRESS_VIEW_HEIGHT_M,
+  ADDRESS_VIEW_PITCH_DEG,
+} from './atlas/addressView.js';
 
 /** Newest landmark arrival; an older post-arrival ground guard yields to it. */
 let arrivalGeneration = 0;
@@ -441,6 +445,34 @@ export async function searchAndFlyTo(viewer, query, options = {}) {
     }
   }
 
+  // Broadband Atlas: a searched address is seen as a clicked one is,
+  // straight down from rooftop height above its ground.
+  if (navigationMode === 'address' && !requestedRange) {
+    const ground = options.ground || null;
+    await ground?.resolveGroundFloorCellsBounded?.([{ lat, lon: lng }]);
+    const groundElevation = ground?.cachedGroundFloor?.(lat, lng);
+    if (!mayFly()) return CANCELLED_SEARCH;
+    const flight = flyToLandmark(viewer, lat, lng, {
+      range: ADDRESS_VIEW_HEIGHT_M,
+      pitch: ADDRESS_VIEW_PITCH_DEG,
+      heading: 0,
+      buildingHeight: 0,
+      ...(Number.isFinite(groundElevation) ? { groundElevation } : {}),
+      ground,
+      duration,
+      onStart: options.onStart,
+      onComplete: options.onComplete,
+      onCancel: options.onCancel,
+    });
+    return {
+      label,
+      latitude: lat,
+      longitude: lng,
+      navigationMode,
+      rangeM: Math.round(flight.range),
+    };
+  }
+
   const shouldResolveBuilding = navigationMode === 'precise-place';
   const buildingBounds = shouldResolveBuilding
     ? await resolveBuildingBounds(
@@ -528,6 +560,8 @@ function placesViewportToBounds(vp) {
  */
 export function geocodeNavigationMode(types) {
   const values = new Set(types);
+  // Broadband Atlas: an address gets the address view (atlas/addressView.js).
+  if (values.has('street_address')) return 'address';
   if (
     values.has('country') ||
     values.has('administrative_area_level_1') ||
@@ -752,6 +786,7 @@ export function regionFramingPlan(viewport) {
 
 function defaultRangeForNavigationMode(mode) {
   // Fallback ranges when the geocode has no usable viewport to frame.
+  if (mode === 'address') return ADDRESS_VIEW_HEIGHT_M;
   if (mode === 'area-overview') return 1400;
   if (mode === 'street-corridor') return 900;
   return 250;
@@ -770,6 +805,7 @@ const PICKED_PLACE_RANGE_M = Object.freeze({
   'street-corridor': 900,
   'area-overview': 1400,
   'precise-place': 250,
+  address: ADDRESS_VIEW_HEIGHT_M,
 });
 /** An airport is seen whole, runways and terminals, from about 1.7 km up. */
 const PICKED_AIRPORT_RANGE_M = 3000;
@@ -890,7 +926,11 @@ export function flyToPickedPlace(viewer, place, options = {}) {
     swath ? plan.centerLng : place.lon,
     {
       range: plan.rangeM,
-      pitch: swath ? plan.pitchDeg : -35,
+      pitch: swath
+        ? plan.pitchDeg
+        : plan.navigationMode === 'address'
+          ? ADDRESS_VIEW_PITCH_DEG
+          : -35,
       heading: swath ? plan.headingDeg : 0,
       buildingHeight: 0,
       ...hooks,
