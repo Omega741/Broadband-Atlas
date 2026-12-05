@@ -70,7 +70,8 @@ const DEFAULT_RANGE = 8_000;
  * straight down from rooftop height, close enough to see the building.
  */
 const LAYER_FRAMING = Object.freeze({
-  'atlas-addresses': Object.freeze({ rangeM: 550, pitchDeg: -90 }),
+  // 215 m above the ground: ADDRESS_CLICK_HEIGHT_M in atlas/addressLayer.js
+  'atlas-addresses': Object.freeze({ rangeM: 215, pitchDeg: -90 }),
 });
 /**
  * Items the camera can follow: their layers follow through the camera port
@@ -174,7 +175,21 @@ export function installEntityContext({
     const port = camera();
     if (!port || !Number.isFinite(card?.lat) || !Number.isFinite(card?.lon))
       return null;
-    const height = card.pinHeightM ?? card.altitudeM ?? 0;
+    let height = card.pinHeightM ?? card.altitudeM ?? 0;
+    // Broadband Atlas: a layer framed by LAYER_FRAMING frames from the
+    // ground under the item, so its range means the same at any elevation.
+    if (!card.pinHeightM && !card.altitudeM && LAYER_FRAMING[card.layerId]) {
+      let ground = null;
+      try {
+        ground = heightsOf(viewer).now(
+          { lon: card.lon, lat: card.lat },
+          { against: 'terrain' },
+        );
+      } catch {
+        ground = null;
+      }
+      if (Number.isFinite(ground)) height = ground;
+    }
     const framing = card.obscured
       ? WORLD_FOCUS_FRAMING['sighting-area']
       : (LAYER_FRAMING[card.layerId] ?? null);

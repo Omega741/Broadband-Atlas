@@ -110,3 +110,10 @@ test('no pose angles: the camera position itself', () => {
     lon: 2,
   });
 });
+
+test('the cutoff is measured from the ground, so high towns match low ones', () => {
+  const flagstaff = { lat: 35.2, lon: -111.65, height: 2100 + 5000 };
+  assert.equal(addressesVisibleAt(flagstaff, 2100), true); // 5 km above ground
+  assert.equal(addressesVisibleAt(flagstaff), false); // 7.1 km above sea level
+  assert.equal(addressesVisibleAt(flagstaff, null), false); // unknown: sea level
+});

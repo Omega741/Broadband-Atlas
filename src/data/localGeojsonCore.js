@@ -676,7 +676,8 @@ export function createLocalGeoJsonLayer(
     // Broadband Atlas: true draws points as small ground dots in their
     // marker-color instead of pin icons (for dense points, with stems off).
     pointsAsDots = false,
-    // Broadband Atlas: camera height (metres) a click on a feature flies to.
+    // Broadband Atlas: camera height (metres above the ground under the
+    // feature) a click on a feature flies to.
     clickFlyHeightM = 5000,
     // Broadband Atlas: when set, a click flies with this instead:
     // clickFlight(camera, feature, { onComplete, onCancel }) (e.g. fit a
@@ -1131,8 +1132,20 @@ export function createLocalGeoJsonLayer(
       }
       return;
     }
+    // Above the ground there, not sea level: the same view in Flagstaff
+    // (2,100 m up) as in Omaha. Unloaded terrain counts as sea level.
+    let groundM = null;
+    try {
+      groundM = heightsOf(viewer).now(target, { against: 'terrain' });
+    } catch {
+      groundM = null;
+    }
     camera.flyTo(
-      { lon: target.lon, lat: target.lat, height: clickFlyHeightM },
+      {
+        lon: target.lon,
+        lat: target.lat,
+        height: (Number.isFinite(groundM) ? groundM : 0) + clickFlyHeightM,
+      },
       {
         durationS: 1.5,
         onComplete: releaseCamera,

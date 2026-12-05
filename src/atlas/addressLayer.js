@@ -22,18 +22,24 @@
  */
 import { gridDisk, latLngToCell } from 'h3-js';
 import { createLocalGeoJsonLayer } from '../data/localGeojsonCore.js';
+import { heightsOf } from '../queries/heights.js';
 import { cameraOf } from '../render/rendererOf.js';
 import { parseGeojsonLines } from '../sources/infrastructureData.js';
 
 export const ADDRESS_LAYER_ID = 'atlas-addresses';
 const TILE_URL = '/atlas-data/addresses/';
-/** Above this camera height (metres) the layer draws nothing. */
+/** Above this camera height (metres above the ground) the layer draws nothing. */
 export const ADDRESS_MAX_HEIGHT_M = 6_000;
 /** Most points drawn at once; a dense city tile holds up to ~5k. */
 export const ADDRESS_POINT_BUDGET = 30_000;
 /** Rings of neighbour tiles around the centre tile. */
-/** Camera height (metres) a click on an address flies to: rooftop level. */
-export const ADDRESS_CLICK_HEIGHT_M = 550; // also LAYER_FRAMING in ui/entityContextBridge.js
+/**
+ * Camera height a click on an address flies to, metres above the ground:
+ * the ~1 km-wide rooftop view first set in Omaha (555 m above sea level,
+ * ~340 m ground). Same in every state. Also LAYER_FRAMING in
+ * ui/entityContextBridge.js.
+ */
+export const ADDRESS_CLICK_HEIGHT_M = 215;
 const RINGS = 2;
 const CHECK_MS = 400;
 const TILE_CACHE_MAX = 120;
@@ -92,12 +98,17 @@ export function viewFocus(pose) {
   };
 }
 
-/** Whether the camera is close enough to show addresses. Pure, for tests. */
-export function addressesVisibleAt(pose) {
+/**
+ * Whether the camera is close enough to show addresses: its height above
+ * the ground (`groundM`, sea level when unknown), so a high city such as
+ * Flagstaff behaves like Omaha. Pure, for tests.
+ */
+export function addressesVisibleAt(pose, groundM = 0) {
   return (
     Number.isFinite(pose?.lat) &&
     Number.isFinite(pose?.lon) &&
-    pose.height <= ADDRESS_MAX_HEIGHT_M
+    pose.height - (Number.isFinite(groundM) ? groundM : 0) <=
+      ADDRESS_MAX_HEIGHT_M
   );
 }
 
@@ -107,6 +118,18 @@ export function createAddressLayer(services) {
   let wantedKey = ''; // the tile set asked for last ('' = none)
   let generation = 0; // bumped per request; a stale load is dropped
   const cache = new Map(); // tile id -> features (LRU)
+  let groundM = 0; // terrain height under the view, kept while unloaded
+
+  /** Terrain height (m) at the point the camera looks at, or the last one. */
+  function groundUnder(viewer, focus) {
+    try {
+      const height = heightsOf(viewer).now(focus, { against: 'terrain' });
+      if (Number.isFinite(height)) groundM = height;
+    } catch {
+      /* keep the last value */
+    }
+    return groundM;
+  }
 
   const layer = createLocalGeoJsonLayer(
     {
@@ -184,7 +207,8 @@ export function createAddressLayer(services) {
   // Never awaits a load: each check only reads the camera and asks.
   layer.update = async (viewer) => {
     const pose = cameraOf(viewer).pose();
-    if (!addressesVisibleAt(pose)) {
+    const focus = viewFocus(pose);
+    if (!addressesVisibleAt(pose, groundUnder(viewer, focus))) {
       request(viewer, []);
       return true;
     }
@@ -193,7 +217,6 @@ export function createAddressLayer(services) {
       return true;
     }
     const { resolution, tiles } = index;
-    const focus = viewFocus(pose);
     request(
       viewer,
       tilesForView(latLngToCell(focus.lat, focus.lon, resolution), tiles),
