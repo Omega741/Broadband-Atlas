@@ -86,7 +86,36 @@ export function createPlaceSuggester({
   endpoint,
   fetchImpl = (...args) => globalThis.fetch(...args),
   limit = 4,
+  local = null,
 } = {}) {
+  const photon = createPhotonSuggester({ endpoint, fetchImpl, limit });
+  if (!local) return photon;
+  // Broadband Atlas: `local` (our own addresses) answers first; Photon's
+  // places follow, up to `limit` in all.
+  return {
+    enabled: true,
+    async suggest(query, { signal } = {}) {
+      signal?.throwIfAborted();
+      const text = String(query ?? '')
+        .trim()
+        .slice(0, MAX_QUERY_CHARS);
+      let mine = [];
+      try {
+        mine = await local.suggest(text, { signal, limit });
+      } catch {
+        signal?.throwIfAborted();
+        mine = [];
+      }
+      const theirs = photon.enabled
+        ? await photon.suggest(query, { signal })
+        : [];
+      const room = Math.max(0, limit - mine.length);
+      return [...mine, ...theirs.slice(0, room)];
+    },
+  };
+}
+
+function createPhotonSuggester({ endpoint, fetchImpl, limit }) {
   const enabled = endpoint === undefined || Boolean(endpoint);
   const { cache } = shared;
 

@@ -1,5 +1,6 @@
 import { createStandaloneCatalog } from './catalog.js';
 import { createStandalonePlaceSearch } from './placeSearch.js';
+import { createAtlasAddressGeocoder } from '../atlas/addressSearch.js';
 import { CITY_POIS } from '../cityPois.js';
 import { createApplication } from '../app/application.js';
 import { createStandaloneScene } from './scene.js';
@@ -58,6 +59,8 @@ export function createStandaloneApplication({
         // The search package takes it as plain data rather than importing it,
         // so it stays free of application state.
         presets: CITY_POIS,
+        // Broadband Atlas: our own addresses answer before any world geocoder.
+        localFirst: [createAtlasAddressGeocoder()],
         ...geospatial,
         resolveApiKey: () => googleApiKey,
         signal: context.signal,

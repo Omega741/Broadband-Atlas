@@ -10,6 +10,7 @@ import { findAirportByCode, isAirportCode } from '../../../data/airports.js';
 import { lookupMatches } from '../../entityLookup.js';
 import { FEATURE_GUIDES, layerGuide, layerSettingsGuide, startGuide } from '../../omnibarGuide.js';
 import { citiesInRegion, createPlaceSuggester, inExtent, minPlaceChars } from '../../../search/placeSuggestions.js';
+import { createAtlasAddressSuggester } from '../../../atlas/addressSearch.js';
 import { greatCircleKm } from '../../../geoDistance.js';
 import { PHOTON_SETTING } from '../../../search/photonSetting.js';
 import { citiesAround, countryName, findPlace, nearestCity, placesNear } from '../../../data/wikidataCities.js';
@@ -131,9 +132,11 @@ const layerRevision = ref(0);
 
 // Real places as you type, from the same keyless geocoder the place search
 // uses (Photon); PHOTON_URL set empty turns it off here too.
-const suggester = createPlaceSuggester(
-  PHOTON_SETTING === undefined ? {} : { endpoint: PHOTON_SETTING || null },
-);
+const suggester = createPlaceSuggester({
+  ...(PHOTON_SETTING === undefined ? {} : { endpoint: PHOTON_SETTING || null }),
+  // Broadband Atlas: our own addresses come first.
+  local: createAtlasAddressSuggester(),
+});
 
 // The one reader of typed lines (src/ui/omnibarRows.js), built afresh when
 // the layers are read again: rows, the Enter default, what may go to the

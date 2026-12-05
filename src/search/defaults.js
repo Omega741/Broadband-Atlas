@@ -26,6 +26,9 @@ export function createDefaultPlaceSearch({
   providers = {},
   presets = null,
   geocoding = null,
+  // Offline geocoders asked right after coordinates (Broadband Atlas: its
+  // own addresses), ahead of every network one.
+  localFirst = [],
 } = {}) {
   if (geocoding && geocoding.provider !== 'nominatim')
     throw new TypeError('Unsupported geocoding provider');
@@ -41,6 +44,7 @@ export function createDefaultPlaceSearch({
     signal,
     providers: providers.geocode || [
       createCoordinateGeocoder(),
+      ...localFirst,
       ...(presets ? [createPresetGeocoder({ presets })] : []),
       createAlpsGeocoder(),
       ...(selected
