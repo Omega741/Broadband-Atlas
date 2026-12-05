@@ -4898,8 +4898,9 @@
   "Partly served": "Partiellement desservi",
   "Served": "Desservi",
   "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "Là où les foyers et entreprises des États-Unis n’ont toujours pas de haut débit filaire à 100/20 Mbit/s, cartographié à partir de données publiques gratuites.",
-  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "Chaque hexagone couvre quelques pâtés de maisons. Zoomez pour voir les adresses individuelles. Données disponibles pour l’instant : Nebraska.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska and Arizona.": "Chaque hexagone couvre quelques pâtés de maisons. Zoomez pour voir les adresses individuelles. Données disponibles pour l’instant : Nebraska et Arizona.",
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Sources : FCC Broadband Data Collection (juin 2026) · National Address Database via Overture Maps",
   "Explore Nebraska": "Explorer le Nebraska",
+  "Explore Arizona": "Explorer l’Arizona",
   "View the whole US": "Voir tous les États-Unis"
 }

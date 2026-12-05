@@ -4680,8 +4680,9 @@
   "Partly served": "部分覆盖",
   "Served": "已覆盖",
   "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "美国仍未接入有线 100/20 Mbps 宽带的住宅和企业，基于免费公开数据绘制。",
-  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "每个六边形约为几个街区。放大可查看单个地址。目前已有数据：内布拉斯加州。",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska and Arizona.": "每个六边形约为几个街区。放大可查看单个地址。目前已有数据：内布拉斯加州和亚利桑那州。",
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "来源：FCC Broadband Data Collection（2026 年 6 月）· 经由 Overture Maps 的 National Address Database",
   "Explore Nebraska": "探索内布拉斯加州",
+  "Explore Arizona": "探索亚利桑那州",
   "View the whole US": "查看全美"
 }

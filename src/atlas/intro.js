@@ -11,12 +11,23 @@ import { cameraOf } from '../render/rendererOf.js';
 
 export const INTRO_STORAGE_KEY = 'atlas:intro-seen:v1';
 
-/** Nebraska, the state the pipeline has data for so far. */
+/** Nebraska, one of the states the pipeline has data for. */
 export const NEBRASKA_VIEW = Object.freeze({
   lon: -97.6,
   lat: 41.3,
   height: 900_000,
 });
+/** Arizona: taller than wide, so the camera stands a little higher. */
+export const ARIZONA_VIEW = Object.freeze({
+  lon: -111.7,
+  lat: 34.2,
+  height: 1_150_000,
+});
+/** One "Explore" button per state with data, in this order. */
+export const INTRO_STATES = Object.freeze([
+  { label: msg('Explore Nebraska'), view: NEBRASKA_VIEW },
+  { label: msg('Explore Arizona'), view: ARIZONA_VIEW },
+]);
 
 /** What the colours on the globe mean (colours set by broadband-pipeline). */
 export const INTRO_LEGEND = Object.freeze([
@@ -109,7 +120,7 @@ export function initAtlasIntro({
       'p',
       'atlas-intro-note',
       t(
-        'Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.',
+        'Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska and Arizona.',
       ),
     ),
     el(
@@ -123,20 +134,20 @@ export function initAtlasIntro({
   );
 
   const actions = el(doc, 'div', 'atlas-intro-actions');
-  const explore = el(
-    doc,
-    'button',
-    'atlas-intro-primary',
-    t('Explore Nebraska'),
-  );
+  const explores = INTRO_STATES.map(({ label, view }) => {
+    const button = el(doc, 'button', 'atlas-intro-primary', t(label));
+    button.type = 'button';
+    button.addEventListener('click', () => exploreState(view));
+    return button;
+  });
   const whole = el(
     doc,
     'button',
-    'atlas-intro-secondary',
+    'atlas-intro-secondary atlas-intro-wide',
     t('View the whole US'),
   );
-  explore.type = whole.type = 'button';
-  actions.append(explore, whole);
+  whole.type = 'button';
+  actions.append(...explores, whole);
   card.append(actions);
 
   let closed = false;
@@ -154,20 +165,20 @@ export function initAtlasIntro({
     destroy();
   }
 
-  explore.addEventListener('click', () => {
+  function exploreState(view) {
     try {
       dataManager?.setEnabled?.('atlas-gaps', true, { origin: 'user' });
       const viewer = styleManager?.viewer;
-      if (viewer) cameraOf(viewer).flyTo(NEBRASKA_VIEW, { durationS: 2.5 });
+      if (viewer) cameraOf(viewer).flyTo(view, { durationS: 2.5 });
     } catch (error) {
-      console.warn('[Atlas intro] could not start the Nebraska view:', error);
+      console.warn('[Atlas intro] could not start the state view:', error);
     }
     dismiss();
-  });
+  }
   whole.addEventListener('click', dismiss);
   doc.addEventListener('keydown', onKey);
 
   doc.body.append(card);
-  explore.focus?.();
+  explores[0]?.focus?.();
   return { dismiss, destroy };
 }

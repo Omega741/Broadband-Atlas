@@ -4680,8 +4680,9 @@
   "Partly served": "一部提供",
   "Served": "提供あり",
   "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "米国で有線100/20 Mbpsのブロードバンドがまだ届いていない住宅や事業所を、無料の公開データで地図にしました。",
-  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "六角形1つは数ブロック分です。ズームインすると個々の住所が表示されます。現在のデータ：ネブラスカ州。",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska and Arizona.": "六角形1つは数ブロック分です。ズームインすると個々の住所が表示されます。現在のデータ：ネブラスカ州とアリゾナ州。",
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "出典：FCC Broadband Data Collection（2026年6月）· Overture Maps経由のNational Address Database",
   "Explore Nebraska": "ネブラスカ州を見る",
+  "Explore Arizona": "アリゾナ州を見る",
   "View the whole US": "米国全体を表示"
 }

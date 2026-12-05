@@ -5007,8 +5007,9 @@
   "Partly served": "Частково обслуговується",
   "Served": "Обслуговується",
   "Where US homes and businesses still lack wired 100/20 Mbps broadband, mapped from free public data.": "Де домівки й підприємства у США досі не мають дротового широкосмугового доступу 100/20 Мбіт/с — за безкоштовними відкритими даними.",
-  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska.": "Кожен шестикутник охоплює кілька кварталів. Наблизьте мапу, щоб побачити окремі адреси. Дані поки є для штату Небраска.",
+  "Each hexagon is a few city blocks. Zoom in to see individual addresses. Data so far: Nebraska and Arizona.": "Кожен шестикутник охоплює кілька кварталів. Наблизьте мапу, щоб побачити окремі адреси. Дані поки є для штатів Небраска та Аризона.",
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Джерела: FCC Broadband Data Collection (червень 2026) · National Address Database через Overture Maps",
   "Explore Nebraska": "Досліджувати Небраску",
+  "Explore Arizona": "Досліджувати Аризону",
   "View the whole US": "Показати всі США"
 }

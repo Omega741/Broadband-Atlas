@@ -49,7 +49,11 @@
   background: rgba(8, 14, 22, 0.92);
   backdrop-filter: blur(8px);
   color: #e6edf3;
-  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 .atlas-intro-title {
@@ -110,6 +114,9 @@
   border: 1px solid rgba(230, 237, 243, 0.3);
   background: transparent;
   color: #e6edf3;
+}
+.atlas-intro-actions .atlas-intro-wide {
+  flex-basis: 100%;
 }
 .atlas-intro-actions button:focus-visible {
   outline: 2px solid #ffe14d;

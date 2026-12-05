@@ -8,7 +8,7 @@
 
 Broadband Atlas puts FCC broadband availability data on an interactive 3D globe. Each hexagon shows how many locations in that small area are served, partly served, or left out, and which cable providers report coverage there. Zoom in far enough and the individual address points appear along the streets, each colored by its area's status.
 
-> Data so far: **Nebraska** (FCC Broadband Data Collection, June 2026 release). More states are added by running the pipeline for them.
+> Data so far: **Nebraska** and **Arizona** (FCC Broadband Data Collection, June 2026 release). More states are added by running the pipeline for them.
 
 ## What's on the globe
 
