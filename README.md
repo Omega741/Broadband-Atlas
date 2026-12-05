@@ -4,7 +4,7 @@
 
 ![Broadband Atlas: the globe zooms into the US, flies to Nebraska showing broadband gaps and Spectrum/Cox coverage, then zooms into Lincoln where individual address points appear](docs/media/broadband-atlas.webp)
 
-<sub>Opening view → Nebraska gaps (red) with Spectrum (blue) and Cox (orange) coverage → address points in Lincoln.</sub>
+<sub>Opening view → Nebraska gaps (red) with Spectrum and Cox coverage → address points in Lincoln.</sub>
 
 Broadband Atlas puts FCC broadband availability data on an interactive 3D globe. Each hexagon shows how many locations in that small area are served, partly served, or left out, and which cable providers report coverage there. Zoom in far enough and the individual address points appear along the streets, each colored by its area's status.
 
@@ -18,7 +18,7 @@ Broadband Atlas puts FCC broadband availability data on an interactive 3D globe.
 | **Spectrum coverage** | Hexagons where Charter (Spectrum) reports cable or fiber service. |
 | **Cox coverage** | Hexagons where Cox reports cable or fiber service. |
 | **Expansion targets** | Gap hexagons next to existing Spectrum or Cox coverage: the cheapest places to extend a network. |
-| **Addresses (zoom in)** | Every address point near the camera, colored green (served), amber (partly served), red (gap) or grey (no FCC data). |
+| **Addresses (zoom in)** | Every address near the camera once you zoom in to neighborhood level, colored green (served), amber (partly served), red (gap) or grey (no FCC data). Apartments and suites are grouped per building: click one to see its unit count and every unit number. |
 
 Spectrum and Cox are separate toggles, so you can compare their footprints or show one at a time.
 
@@ -34,7 +34,7 @@ The data is built by the companion repo **[broadband-pipeline](https://github.co
 
 1. **Ingest:** downloads FCC location coverage (served/unserved, plus Charter and Cox filings) and National Address Database points via Overture Maps.
 2. **Transform:** DuckDB models stage the raw files and roll locations up into H3 resolution-8 hexagons (~0.7 km²) with gap shares, provider counts and top speeds.
-3. **Export:** writes one GeoJSON Lines file per globe layer, plus address points split into H3 resolution-6 tiles so the globe loads only the area you're looking at.
+3. **Export:** writes one GeoJSON Lines file per globe layer, plus address points grouped per building and split into H3 resolution-7 tiles (~5 km²) so the globe loads only the area you're looking at.
 
 ### Why hexagons and not exact homes?
 
@@ -99,3 +99,7 @@ The atlas-specific code and tests live in `src/atlas/`.
 ## Credits
 
 Built on **[God's Eye View](https://github.com/bilawalsidhu/gods-eye-view)** by Bilawal Sidhu, an open-source CesiumJS globe released under the MIT License. Broadband Atlas keeps that license (see `LICENSE`). It adds the broadband layers, the address tiles and a US-focused interface, and hides the engine's unrelated features. The God's Eye View name belongs to its owners; this project isn't affiliated with or endorsed by them.
+
+## Author
+
+Joey · B.S. in Data Science (in progress). Broadband Atlas and its data pipeline, [broadband-pipeline](https://github.com/Omega741/broadband-pipeline), are portfolio projects in data engineering and geospatial analysis.

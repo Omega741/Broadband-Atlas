@@ -3,14 +3,20 @@
  *
  * A state has hundreds of thousands of addresses (Nebraska: 862k), far too
  * many to draw at once. The broadband-pipeline repo splits them into tiles,
- * one GeoJSON Lines file per H3 resolution-6 cell (~36 km²), plus an
- * index.json of the tiles that exist (public/atlas-data/addresses/).
+ * one GeoJSON Lines file per H3 resolution-7 cell (~5 km²), plus an
+ * index.json of the tiles that exist (public/atlas-data/addresses/). Each
+ * feature is one building: the units at one spot (apartments, suites) are
+ * listed on it (`units`, `unit_list`) instead of stacked as separate dots.
  *
- * While the layer is on and the camera is low enough, this loads the tile
- * under the screen's centre and its ring of neighbours (up to a point
- * budget, nearest first) and swaps them into an ordinary GeoJSON layer.
- * Zoomed out, it shows nothing. Each point is coloured by its area's FCC
- * status (the pipeline sets marker-color per feature).
+ * While the layer is on and the camera is close (neighbourhood level), this
+ * loads the tile under the screen's centre and the rings around it (up to a
+ * point budget, nearest first) and swaps them into an ordinary GeoJSON
+ * layer. Zoomed out, it shows nothing. Each point is coloured by its area's
+ * FCC status (the pipeline sets marker-color per feature).
+ *
+ * The camera is checked often and cheaply; tile loads run in the
+ * background, so zooming out hides the points at once instead of waiting
+ * for a load to finish.
  *
  * Data: US DOT National Address Database via Overture Maps.
  */
@@ -22,11 +28,13 @@ import { parseGeojsonLines } from '../sources/infrastructureData.js';
 export const ADDRESS_LAYER_ID = 'atlas-addresses';
 const TILE_URL = '/atlas-data/addresses/';
 /** Above this camera height (metres) the layer draws nothing. */
-export const ADDRESS_MAX_HEIGHT_M = 30_000;
-/** Most points drawn at once (as ground dots); city tiles hold up to ~30k each. */
-export const ADDRESS_POINT_BUDGET = 80_000;
-const CHECK_MS = 1_500;
-const TILE_CACHE_MAX = 60;
+export const ADDRESS_MAX_HEIGHT_M = 6_000;
+/** Most points drawn at once; a dense city tile holds up to ~5k. */
+export const ADDRESS_POINT_BUDGET = 20_000;
+/** Rings of neighbour tiles around the centre tile. */
+const RINGS = 2;
+const CHECK_MS = 400;
+const TILE_CACHE_MAX = 120;
 
 /**
  * Which tiles to load for a view: the centre tile, then its neighbours,
@@ -39,8 +47,8 @@ const TILE_CACHE_MAX = 60;
 export function tilesForView(centre, tiles, budget = ADDRESS_POINT_BUDGET) {
   const picked = [];
   let total = 0;
-  for (const ring of [[centre], gridDisk(centre, 1), gridDisk(centre, 2)]) {
-    for (const cell of ring) {
+  for (let ring = 0; ring <= RINGS; ring += 1) {
+    for (const cell of ring ? gridDisk(centre, ring) : [centre]) {
       if (picked.includes(cell) || !tiles[cell]) continue;
       if (picked.length && total + tiles[cell] > budget) continue;
       picked.push(cell);
@@ -50,11 +58,21 @@ export function tilesForView(centre, tiles, budget = ADDRESS_POINT_BUDGET) {
   return picked;
 }
 
+/** Whether the camera is close enough to show addresses. Pure, for tests. */
+export function addressesVisibleAt(pose) {
+  return (
+    Number.isFinite(pose?.lat) &&
+    Number.isFinite(pose?.lon) &&
+    pose.height <= ADDRESS_MAX_HEIGHT_M
+  );
+}
+
 export function createAddressLayer(services) {
   let index = null; // { resolution, tiles: {cell: count} } once fetched
-  let shownKey = ''; // the tile set currently drawn ('' = none)
-  let busy = false;
-  const cache = new Map(); // tile id -> features (small LRU)
+  let indexLoading = null;
+  let wantedKey = ''; // the tile set asked for last ('' = none)
+  let generation = 0; // bumped per request; a stale load is dropped
+  const cache = new Map(); // tile id -> features (LRU)
 
   const layer = createLocalGeoJsonLayer(
     {
@@ -73,22 +91,31 @@ export function createAddressLayer(services) {
     services,
   );
 
-  async function loadIndex(signal) {
-    if (index) return index;
-    const response = await fetch(`${TILE_URL}index.json`, { signal });
-    if (!response.ok) throw new Error(`address index: HTTP ${response.status}`);
-    index = await response.json();
-    return index;
+  function loadIndex() {
+    indexLoading ??= fetch(`${TILE_URL}index.json`)
+      .then((response) => {
+        if (!response.ok)
+          throw new Error(`address index: HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((value) => {
+        index = value;
+      })
+      .catch((error) => {
+        indexLoading = null; // try again on a later check
+        console.warn('[Addresses]', error);
+      });
+    return indexLoading;
   }
 
-  async function loadTile(cell, signal) {
+  async function loadTile(cell) {
     if (cache.has(cell)) {
       const features = cache.get(cell);
       cache.delete(cell);
       cache.set(cell, features); // most recently used last
       return features;
     }
-    const response = await fetch(`${TILE_URL}${cell}.geojsonl`, { signal });
+    const response = await fetch(`${TILE_URL}${cell}.geojsonl`);
     if (!response.ok) return [];
     const features = parseGeojsonLines(await response.text());
     cache.set(cell, features);
@@ -96,34 +123,46 @@ export function createAddressLayer(services) {
     return features;
   }
 
-  async function show(viewer, cells, signal) {
+  /** Ask for a tile set; it is drawn when loaded, unless a newer ask came. */
+  function request(viewer, cells) {
     const key = cells.join(',');
-    if (key === shownKey) return;
-    const parts = await Promise.all(
-      cells.map((cell) => loadTile(cell, signal)),
-    );
-    if (signal?.aborted) return;
-    await layer.replaceFeatures(viewer, parts.flat());
-    shownKey = key;
+    if (key === wantedKey) return;
+    wantedKey = key;
+    const mine = ++generation;
+    const replace = (features) =>
+      mine === generation ? layer.replaceFeatures(viewer, features) : undefined;
+    if (!cells.length) {
+      void Promise.resolve(replace([])).catch((error) =>
+        console.warn('[Addresses]', error),
+      );
+      return;
+    }
+    Promise.all(cells.map(loadTile))
+      .then((parts) => replace(parts.flat()))
+      .catch((error) => {
+        if (mine === generation) wantedKey = ''; // retry on the next check
+        console.warn('[Addresses]', error);
+      });
   }
 
   layer.updateInterval = CHECK_MS;
-  layer.update = async (viewer, { signal } = {}) => {
-    if (busy) return true;
-    busy = true;
-    try {
-      const { lat, lon, height } = cameraOf(viewer).pose();
-      if (!(height <= ADDRESS_MAX_HEIGHT_M) || !Number.isFinite(lat)) {
-        await show(viewer, [], signal);
-        return true;
-      }
-      const { resolution, tiles } = await loadIndex(signal);
-      const cells = tilesForView(latLngToCell(lat, lon, resolution), tiles);
-      await show(viewer, cells, signal);
+  // Never awaits a load: each check only reads the camera and asks.
+  layer.update = async (viewer) => {
+    const pose = cameraOf(viewer).pose();
+    if (!addressesVisibleAt(pose)) {
+      request(viewer, []);
       return true;
-    } finally {
-      busy = false;
     }
+    if (!index) {
+      void loadIndex();
+      return true;
+    }
+    const { resolution, tiles } = index;
+    request(
+      viewer,
+      tilesForView(latLngToCell(pose.lat, pose.lon, resolution), tiles),
+    );
+    return true;
   };
   return layer;
 }

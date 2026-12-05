@@ -5,6 +5,9 @@
 const RUNTIME_WRITE_GLOBS = Object.freeze([
   '**/.gev-cache/**',
   '**/.gev-logs/**',
+  // Broadband Atlas: pipeline output, tens of thousands of address tiles
+  // copied in by hand; watching them costs memory and never reloads anything.
+  '**/public/atlas-data/**',
 ]);
 
 /**

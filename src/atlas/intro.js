@@ -20,12 +20,12 @@ export const NEBRASKA_VIEW = Object.freeze({
 
 /** What the colours on the globe mean (colours set by broadband-pipeline). */
 export const INTRO_LEGEND = Object.freeze([
-  { color: '#ff3b3b', label: msg('Gap: no wired 100/20 Mbps') },
+  { color: '#ff8a8a', label: msg('Gap: no wired 100/20 Mbps') },
   { color: '#ffb020', label: msg('Partly served') },
   { color: '#3ddc84', label: msg('Served') },
-  { color: '#ffe14d', label: msg('Expansion targets') },
-  { color: '#2f8cff', label: msg('Spectrum coverage') },
-  { color: '#ff9f1a', label: msg('Cox coverage') },
+  { color: '#fff08a', label: msg('Expansion targets') },
+  { color: '#8cc4ff', label: msg('Spectrum coverage') },
+  { color: '#c8a2ff', label: msg('Cox coverage') },
 ]);
 
 function readSeen(storage) {

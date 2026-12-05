@@ -331,6 +331,10 @@ const FEATURE_LINE_WIDTH_PX = 2;
 const STEM_WIDTH_PX = 3.5;
 const PIN_SIZE_PX = 8;
 const BLACK = Object.freeze([0, 0, 0, 1]);
+/** Dot diameters (px) for `pointsAsDots`, by the feature's `marker-size`. */
+const DOT_SIZES = Object.freeze({ small: 5, medium: 8, large: 11 });
+/** A thin, soft outline: dense dots stay apart without turning to a mass. */
+const DOT_OUTLINE = Object.freeze([0, 0, 0, 0.55]);
 
 /** The GeoJSON loader's `marker-size` names, in pixels. */
 const MARKER_SIZES = Object.freeze({ small: 24, medium: 48, large: 64 });
@@ -988,6 +992,7 @@ export function createLocalGeoJsonLayer(
           part.pinPos = { lon, lat };
           const marker = markerOf(style, own.rgba);
           part.dotColor = marker.color;
+          part.dotSize = DOT_SIZES[style?.['marker-size']] ?? DOT_SIZES.small;
           part.pin = pinMaker.pin({
             ...marker,
             symbol: style?.['marker-symbol'],
@@ -1867,15 +1872,22 @@ const stemItem = (record) => ({
   show: record.visible,
 });
 
-/** A point feature drawn as a small dot on the ground (`pointsAsDots`). */
+/**
+ * A point feature drawn as a small dot on the ground (`pointsAsDots`).
+ * Never depth-tested: a dot clamped to the ground is otherwise cut in half
+ * by the terrain and imagery under it, which leaves jagged, smeared shapes.
+ * Layers that draw dots only draw when zoomed in close, so a dot never
+ * shows through the far side of the globe.
+ */
 const groundDotItem = (record) => ({
   id: record.id,
   pos: record.part.pinPos,
   height: 'clampGround',
-  pixelSize: 6,
+  pixelSize: record.part.dotSize ?? DOT_SIZES.small,
   color: record.part.dotColor ?? record.rgba,
-  outlineColor: BLACK,
+  outlineColor: DOT_OUTLINE,
   outlineWidth: 1,
+  disableDepthTest: Number.POSITIVE_INFINITY,
   meta: record.carrier,
   show: record.visible,
 });
