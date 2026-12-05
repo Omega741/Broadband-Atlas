@@ -487,6 +487,7 @@ const layers = [
  */
 export const VOICE_OFF_LAYERS = Object.freeze({
   // Broadband Atlas layers: voice control is hidden in Broadband Atlas.
+  'atlas-states': 'Broadband Atlas layer; voice is not used in this app',
   'atlas-expansion': 'Broadband Atlas layer; voice is not used in this app',
   'atlas-gaps': 'Broadband Atlas layer; voice is not used in this app',
   'atlas-spectrum': 'Broadband Atlas layer; voice is not used in this app',

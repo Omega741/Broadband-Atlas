@@ -12,6 +12,7 @@
  */
 import { createLocalGeoJsonLayer } from '../data/localGeojsonCore.js';
 import { ADDRESS_LAYER_ID, createAddressLayer } from './addressLayer.js';
+import { STATE_LAYER_ID, createStateLayer } from './stateLayer.js';
 
 const FCC_SOURCE = 'FCC Broadband Map · Jun 2026';
 
@@ -48,6 +49,7 @@ export const BROADBAND_LAYERS = Object.freeze([
 ]);
 
 export const BROADBAND_LAYER_IDS = Object.freeze([
+  STATE_LAYER_ID,
   ...BROADBAND_LAYERS.map((layer) => layer.id),
   ADDRESS_LAYER_ID,
 ]);
@@ -70,6 +72,11 @@ export function createBroadbandLayers(services) {
       services,
     ),
   );
-  // Addresses last, so their points draw above the hexes.
-  return [...hexLayers, createAddressLayer(services)];
+  // State borders first, under everything; addresses last, so their points
+  // draw above the hexes.
+  return [
+    createStateLayer(services),
+    ...hexLayers,
+    createAddressLayer(services),
+  ];
 }

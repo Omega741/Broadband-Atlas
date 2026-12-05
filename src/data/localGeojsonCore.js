@@ -678,6 +678,10 @@ export function createLocalGeoJsonLayer(
     pointsAsDots = false,
     // Broadband Atlas: camera height (metres) a click on a feature flies to.
     clickFlyHeightM = 5000,
+    // Broadband Atlas: when set, a click flies with this instead:
+    // clickFlight(camera, feature, { onComplete, onCancel }) (e.g. fit a
+    // whole state in view). Both callbacks must be passed on to the flight.
+    clickFlight = null,
     loadFeatures = null,
     featureColor = null,
     inputFor = defaultInputFor,
@@ -1108,13 +1112,25 @@ export function createLocalGeoJsonLayer(
     const target = part.carrier.record
       ? { lon: part.carrier.record.lon, lat: part.carrier.record.lat }
       : part.flyTo;
-    if (!target) return;
+    if (!target && !clickFlight) return;
     // Before the hold: with no camera, nothing would end it.
     const camera = cameraOf(viewer);
     // Hold camera input so the user's input doesn't cancel the flight.
     // A hold, not a flag: the flight ending must not hand input back under
     // a drag or the cockpit.
     const releaseCamera = input.suspendCamera('local-geojson-flight');
+    if (clickFlight) {
+      try {
+        clickFlight(camera, part.feature, {
+          onComplete: releaseCamera,
+          onCancel: releaseCamera,
+        });
+      } catch (error) {
+        releaseCamera();
+        console.warn('[LocalGeoJSON] click flight failed:', error);
+      }
+      return;
+    }
     camera.flyTo(
       { lon: target.lon, lat: target.lat, height: clickFlyHeightM },
       {

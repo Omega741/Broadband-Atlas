@@ -9,7 +9,7 @@
  * listed on it (`units`, `unit_list`) instead of stacked as separate dots.
  *
  * While the layer is on and the camera is close (neighbourhood level), this
- * loads the tile under the screen's centre and the rings around it (up to a
+ * loads the tile the camera looks at (viewFocus) and the rings around it (up to a
  * point budget, nearest first) and swaps them into an ordinary GeoJSON
  * layer. Zoomed out, it shows nothing. Each point is coloured by its area's
  * FCC status (the pipeline sets marker-color per feature).
@@ -30,7 +30,7 @@ const TILE_URL = '/atlas-data/addresses/';
 /** Above this camera height (metres) the layer draws nothing. */
 export const ADDRESS_MAX_HEIGHT_M = 6_000;
 /** Most points drawn at once; a dense city tile holds up to ~5k. */
-export const ADDRESS_POINT_BUDGET = 20_000;
+export const ADDRESS_POINT_BUDGET = 30_000;
 /** Rings of neighbour tiles around the centre tile. */
 /** Camera height (metres) a click on an address flies to: rooftop level. */
 export const ADDRESS_CLICK_HEIGHT_M = 550; // also LAYER_FRAMING in ui/entityContextBridge.js
@@ -58,6 +58,38 @@ export function tilesForView(centre, tiles, budget = ADDRESS_POINT_BUDGET) {
     }
   }
   return picked;
+}
+
+const EARTH_RADIUS_M = 6_371_000;
+/** Furthest ahead of the camera the tile search centres, metres. */
+const FOCUS_MAX_AHEAD_M = 8_000;
+
+/**
+ * The ground point the camera looks at: straight below it when it looks
+ * down, else ahead along its heading by height / tan(pitch), at most 8 km.
+ * A tilted camera sits kilometres short of what it shows, so loading tiles
+ * around its own position would fill the bottom of the screen and leave the
+ * middle empty. Angles in radians, as the camera pose gives them. Pure, for
+ * tests.
+ */
+export function viewFocus(pose) {
+  const pitch = Number(pose?.pitch);
+  const height = Number(pose?.height);
+  const near = { lat: pose?.lat, lon: pose?.lon };
+  if (!Number.isFinite(pitch) || !(height > 0)) return near;
+  const down = -pitch; // radians below the horizon
+  if (down >= (89 * Math.PI) / 180 || down <= (5 * Math.PI) / 180) return near;
+  const ahead = Math.min(height / Math.tan(down), FOCUS_MAX_AHEAD_M);
+  const heading = Number(pose.heading) || 0;
+  const dLat = (ahead * Math.cos(heading)) / EARTH_RADIUS_M;
+  const dLon =
+    (ahead * Math.sin(heading)) /
+    (EARTH_RADIUS_M * (Math.cos((pose.lat * Math.PI) / 180) || 1e-6));
+  return {
+    lat: pose.lat + (dLat * 180) / Math.PI,
+    lon:
+      ((((pose.lon + (dLon * 180) / Math.PI + 180) % 360) + 360) % 360) - 180,
+  };
 }
 
 /** Whether the camera is close enough to show addresses. Pure, for tests. */
@@ -161,9 +193,10 @@ export function createAddressLayer(services) {
       return true;
     }
     const { resolution, tiles } = index;
+    const focus = viewFocus(pose);
     request(
       viewer,
-      tilesForView(latLngToCell(pose.lat, pose.lon, resolution), tiles),
+      tilesForView(latLngToCell(focus.lat, focus.lon, resolution), tiles),
     );
     return true;
   };

@@ -44,6 +44,7 @@ const PANEL_GROUPS = [
   {
     label: msg('Broadband'),
     ids: [
+      'atlas-states',
       'atlas-expansion',
       'atlas-gaps',
       'atlas-spectrum',

@@ -3,6 +3,7 @@ import { playOpeningIntro } from '../app/openingIntro.js';
 import { initKeySetup } from '../keySetup.js';
 import { streetLevelFromParams } from '../view/index.js';
 import { initAtlasIntro } from '../atlas/intro.js';
+import { showStateBordersAtStart } from '../atlas/stateLayer.js';
 export function startStandaloneChrome(options) {
   // A Street Level link opens its photos at its view, so it plays no
   // opening. Read now: the address is rewritten once the link restores.
@@ -11,7 +12,11 @@ export function startStandaloneChrome(options) {
   );
   return startApplicationChrome({
     // Broadband Atlas: our own welcome card instead of the upstream launcher.
-    initializeWelcome: initAtlasIntro,
+    // State borders start switched on, card or not.
+    initializeWelcome: (context) => {
+      showStateBordersAtStart(context);
+      return initAtlasIntro(context);
+    },
     initializeSettings: initKeySetup,
     playOpening: streetLevel ? null : playOpeningIntro,
     ...options,
