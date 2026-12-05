@@ -29,6 +29,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'local-dams': msg('Dams'),
   // Broadband Atlas layers (src/atlas/broadbandLayers.js)
   'atlas-states': msg('US state borders'),
+  'atlas-hub-dishes': msg('Hub satellite dishes'),
   'atlas-expansion': msg('Expansion targets'),
   'atlas-gaps': msg('Broadband gaps (no wired 100/20)'),
   'atlas-spectrum': msg('Spectrum coverage'),

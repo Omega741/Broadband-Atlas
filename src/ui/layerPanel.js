@@ -49,6 +49,7 @@ const PANEL_GROUPS = [
       'atlas-gaps',
       'atlas-spectrum',
       'atlas-cox',
+      'atlas-hub-dishes',
       'atlas-addresses',
     ],
   },

@@ -48,9 +48,17 @@ export const BROADBAND_LAYERS = Object.freeze([
   },
 ]);
 
+/**
+ * Spectrum and Cox hubs' C-band satellite dishes (receive-only, for TV),
+ * from the FCC Incumbent C-Band Earth Station List
+ * (broadband-pipeline transforms/transform_hub_dishes.py).
+ */
+export const HUB_DISH_LAYER_ID = 'atlas-hub-dishes';
+
 export const BROADBAND_LAYER_IDS = Object.freeze([
   STATE_LAYER_ID,
   ...BROADBAND_LAYERS.map((layer) => layer.id),
+  HUB_DISH_LAYER_ID,
   ADDRESS_LAYER_ID,
 ]);
 
@@ -74,9 +82,23 @@ export function createBroadbandLayers(services) {
   );
   // State borders first, under everything; addresses last, so their points
   // draw above the hexes.
+  const hubDishes = createLocalGeoJsonLayer(
+    {
+      id: HUB_DISH_LAYER_ID,
+      url: '/atlas-data/atlas_hub_dishes.geojsonl',
+      name: 'Hub satellite dishes',
+      color: '#4fe3ff',
+      icon: '📡',
+      source: 'FCC Earth Station List · Nov 2025',
+      labels: false, // the card names the hub
+      lod: false, // a few dozen sites: draw them all
+    },
+    services,
+  );
   return [
     createStateLayer(services),
     ...hexLayers,
+    hubDishes,
     createAddressLayer(services),
   ];
 }

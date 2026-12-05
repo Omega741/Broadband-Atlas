@@ -25,12 +25,24 @@ export const SATCAT_WAIT_MS = 3000;
  */
 export const SATCAT_KEEP_MS = 6 * 60 * 60 * 1000;
 
+/**
+ * The groups to read: the source's own list when it narrows the catalog
+ * (Broadband Atlas reads only `geo`), else every catalog group.
+ */
+const groupsOf = (source) =>
+  Array.isArray(source?.catalogGroups)
+    ? CATALOG_GROUPS.filter((group) =>
+        source.catalogGroups.includes(group.path),
+      )
+    : CATALOG_GROUPS;
+
 export function createIngestion({
   state: layerState,
   services,
   parts,
   source,
 }) {
+  const catalogGroups = () => groupsOf(source);
   /**
    * The local packs the classes and zoom steps are read from: the UCS pack
    * and the imaging-sensor pack. Neither is needed to render: a failed read
@@ -80,7 +92,7 @@ export function createIngestion({
     )
       return Promise.resolve([]);
     return Promise.all(
-      CATALOG_GROUPS.map((groupDef) =>
+      catalogGroups().map((groupDef) =>
         source
           .readSatcat(groupDef.path, { signal })
           .then((res) =>
@@ -205,7 +217,7 @@ export function createIngestion({
         // An abort can reject this before the groups settle and it is awaited.
         satcat.catch(() => {});
         const results = await Promise.all(
-          CATALOG_GROUPS.map(async (groupDef) => {
+          catalogGroups().map(async (groupDef) => {
             try {
               const res = await source.readGroup(groupDef.path, {
                 signal: updateSignal,

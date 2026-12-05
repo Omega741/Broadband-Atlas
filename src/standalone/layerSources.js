@@ -26,6 +26,7 @@ import { createShipwrecksSource } from '../layers/shipwrecks/source.js';
 import { createMapillarySource } from '../layers/streetLevel/providers/mapillary/source.js';
 import { createReferenceSources } from '../sources/reference.js';
 import { createLocalAirQualityFieldSource } from '../layers/airQuality/fieldSource.js';
+import { createAtlasSatelliteSource } from '../atlas/tvSatellites.js';
 export { createReferenceSources as createStandaloneReferenceSources } from '../sources/reference.js';
 
 /** Select standalone providers without starting their acquisition. */
@@ -60,7 +61,8 @@ export function createStandaloneLayerSources(
     rail: createRailSource(),
     bikeshare: createBikeshareSource(),
     installations: createInstallationSource({ mapTiles: installationTiles }),
-    satellites: createSatelliteSource(),
+    // Broadband Atlas: only the C-band TV fleet Spectrum and Cox hubs receive.
+    satellites: createAtlasSatelliteSource(createSatelliteSource()),
     launches: createLaunchSource(),
     alpr: createAlprTileSource(),
     firms: createFirmsSource(),
