@@ -13,3 +13,32 @@
 export const ADDRESS_VIEW_HEIGHT_M = 215;
 /** Straight down. */
 export const ADDRESS_VIEW_PITCH_DEG = -90;
+
+/**
+ * Addresses a search flew to, so a search result's card (a plain place,
+ * which keeps no place types) can fly back to the same view. A few dozen at
+ * most; a spot matches to ~1 m, as the search and its card share
+ * coordinates.
+ */
+const SEARCHED = [];
+const SEARCHED_MAX = 50;
+const key = (lat, lon) => `${lat.toFixed(5)},${lon.toFixed(5)}`;
+
+/** Note that a search framed this spot as an address. */
+export function rememberSearchedAddress(lat, lon) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const k = key(lat, lon);
+  const at = SEARCHED.indexOf(k);
+  if (at >= 0) SEARCHED.splice(at, 1);
+  SEARCHED.push(k);
+  if (SEARCHED.length > SEARCHED_MAX) SEARCHED.shift();
+}
+
+/** Whether a search framed this spot as an address. */
+export function isSearchedAddress(lat, lon) {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lon) &&
+    SEARCHED.includes(key(lat, lon))
+  );
+}

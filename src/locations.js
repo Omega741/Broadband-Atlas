@@ -21,6 +21,7 @@ import { cameraOf } from './render/rendererOf.js';
 import {
   ADDRESS_VIEW_HEIGHT_M,
   ADDRESS_VIEW_PITCH_DEG,
+  rememberSearchedAddress,
 } from './atlas/addressView.js';
 
 /** Newest landmark arrival; an older post-arrival ground guard yields to it. */
@@ -452,6 +453,7 @@ export async function searchAndFlyTo(viewer, query, options = {}) {
     await ground?.resolveGroundFloorCellsBounded?.([{ lat, lon: lng }]);
     const groundElevation = ground?.cachedGroundFloor?.(lat, lng);
     if (!mayFly()) return CANCELLED_SEARCH;
+    rememberSearchedAddress(lat, lng);
     const flight = flyToLandmark(viewer, lat, lng, {
       range: ADDRESS_VIEW_HEIGHT_M,
       pitch: ADDRESS_VIEW_PITCH_DEG,
@@ -920,6 +922,8 @@ export function flyToPickedPlace(viewer, place, options = {}) {
     return flight && { ...flight, navigationMode: plan.navigationMode };
   }
   const swath = plan.mode === 'swath';
+  if (plan.navigationMode === 'address')
+    rememberSearchedAddress(place.lat, place.lon);
   const flight = flyToLandmark(
     viewer,
     swath ? plan.centerLat : place.lat,

@@ -40,6 +40,7 @@ import { heightsOf } from '../queries/heights.js';
 import {
   ADDRESS_VIEW_HEIGHT_M,
   ADDRESS_VIEW_PITCH_DEG,
+  isSearchedAddress,
 } from '../atlas/addressView.js';
 import { t } from '../i18n/index.js';
 import { useContextStore } from './stores/context.js';
@@ -73,12 +74,19 @@ const DEFAULT_RANGE = 8_000;
  * Broadband Atlas: framing by layer, ahead of the kind's. An address frames
  * straight down from rooftop height, close enough to see the building.
  */
-const LAYER_FRAMING = Object.freeze({
-  'atlas-addresses': Object.freeze({
-    rangeM: ADDRESS_VIEW_HEIGHT_M,
-    pitchDeg: ADDRESS_VIEW_PITCH_DEG,
-  }),
+const ADDRESS_FRAMING = Object.freeze({
+  rangeM: ADDRESS_VIEW_HEIGHT_M,
+  pitchDeg: ADDRESS_VIEW_PITCH_DEG,
 });
+const LAYER_FRAMING = Object.freeze({
+  'atlas-addresses': ADDRESS_FRAMING,
+});
+/** A card's own framing: its layer's, or an address a search found. */
+const cardFraming = (card) =>
+  LAYER_FRAMING[card.layerId] ??
+  (card.layerId === 'place' && isSearchedAddress(card.lat, card.lon)
+    ? ADDRESS_FRAMING
+    : null);
 /**
  * Items the camera can follow: their layers follow through the camera port
  * with a key naming the item (src/data/followed.js).
@@ -184,7 +192,7 @@ export function installEntityContext({
     let height = card.pinHeightM ?? card.altitudeM ?? 0;
     // Broadband Atlas: a layer framed by LAYER_FRAMING frames from the
     // ground under the item, so its range means the same at any elevation.
-    if (!card.pinHeightM && !card.altitudeM && LAYER_FRAMING[card.layerId]) {
+    if (!card.pinHeightM && !card.altitudeM && cardFraming(card)) {
       let ground = null;
       try {
         ground = heightsOf(viewer).now(
@@ -198,7 +206,7 @@ export function installEntityContext({
     }
     const framing = card.obscured
       ? WORLD_FOCUS_FRAMING['sighting-area']
-      : (LAYER_FRAMING[card.layerId] ?? null);
+      : cardFraming(card);
     const pitch = framing?.pitchDeg ?? (card.kind === 'satellite' ? -90 : -45);
     const range = framing?.rangeM ?? FRAME_RANGE[card.kind] ?? DEFAULT_RANGE;
     return () => {
