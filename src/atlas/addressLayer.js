@@ -32,6 +32,8 @@ export const ADDRESS_MAX_HEIGHT_M = 6_000;
 /** Most points drawn at once; a dense city tile holds up to ~5k. */
 export const ADDRESS_POINT_BUDGET = 20_000;
 /** Rings of neighbour tiles around the centre tile. */
+/** Camera height (metres) a click on an address flies to: rooftop level. */
+export const ADDRESS_CLICK_HEIGHT_M = 550; // also LAYER_FRAMING in ui/entityContextBridge.js
 const RINGS = 2;
 const CHECK_MS = 400;
 const TILE_CACHE_MAX = 120;
@@ -85,6 +87,7 @@ export function createAddressLayer(services) {
       stems: false,
       lod: false, // draw every point in view (tiles already limit how many load)
       pointsAsDots: true, // small coloured dots, not pin icons
+      clickFlyHeightM: ADDRESS_CLICK_HEIGHT_M, // close enough to see the building
       // Starts empty; update() swaps tiles in as the camera moves.
       loadFeatures: async () => [],
     },

@@ -676,6 +676,8 @@ export function createLocalGeoJsonLayer(
     // Broadband Atlas: true draws points as small ground dots in their
     // marker-color instead of pin icons (for dense points, with stems off).
     pointsAsDots = false,
+    // Broadband Atlas: camera height (metres) a click on a feature flies to.
+    clickFlyHeightM = 5000,
     loadFeatures = null,
     featureColor = null,
     inputFor = defaultInputFor,
@@ -1114,7 +1116,7 @@ export function createLocalGeoJsonLayer(
     // a drag or the cockpit.
     const releaseCamera = input.suspendCamera('local-geojson-flight');
     camera.flyTo(
-      { lon: target.lon, lat: target.lat, height: 5000 },
+      { lon: target.lon, lat: target.lat, height: clickFlyHeightM },
       {
         durationS: 1.5,
         onComplete: releaseCamera,

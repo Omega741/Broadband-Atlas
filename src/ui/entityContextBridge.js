@@ -66,6 +66,13 @@ const FRAME_RANGE = Object.freeze({
 });
 const DEFAULT_RANGE = 8_000;
 /**
+ * Broadband Atlas: framing by layer, ahead of the kind's. An address frames
+ * straight down from rooftop height, close enough to see the building.
+ */
+const LAYER_FRAMING = Object.freeze({
+  'atlas-addresses': Object.freeze({ rangeM: 550, pitchDeg: -90 }),
+});
+/**
  * Items the camera can follow: their layers follow through the camera port
  * with a key naming the item (src/data/followed.js).
  */
@@ -168,7 +175,9 @@ export function installEntityContext({
     if (!port || !Number.isFinite(card?.lat) || !Number.isFinite(card?.lon))
       return null;
     const height = card.pinHeightM ?? card.altitudeM ?? 0;
-    const framing = card.obscured ? WORLD_FOCUS_FRAMING['sighting-area'] : null;
+    const framing = card.obscured
+      ? WORLD_FOCUS_FRAMING['sighting-area']
+      : (LAYER_FRAMING[card.layerId] ?? null);
     const pitch = framing?.pitchDeg ?? (card.kind === 'satellite' ? -90 : -45);
     const range = framing?.rangeM ?? FRAME_RANGE[card.kind] ?? DEFAULT_RANGE;
     return () => {
