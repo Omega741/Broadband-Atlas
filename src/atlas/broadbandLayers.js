@@ -12,9 +12,23 @@
  */
 import { createLocalGeoJsonLayer } from '../data/localGeojsonCore.js';
 import { ADDRESS_LAYER_ID, createAddressLayer } from './addressLayer.js';
+import { ADDRESS_VIEW_HEIGHT_M } from './addressView.js';
 import { STATE_LAYER_ID, createStateLayer } from './stateLayer.js';
 
 const FCC_SOURCE = 'FCC Broadband Map · Jun 2026';
+
+/**
+ * How every Broadband Atlas point layer draws and frames: small dots (no
+ * pin on a stem), and a click flies to the address view (atlas/addressView.js),
+ * as an address does. New point layers spread these in.
+ */
+export const ATLAS_POINT_OPTIONS = Object.freeze({
+  stems: false,
+  pointsAsDots: true,
+  labels: false, // the card names it
+  lod: false, // draw every point in view
+  clickFlyHeightM: ADDRESS_VIEW_HEIGHT_M,
+});
 
 export const BROADBAND_LAYERS = Object.freeze([
   // Draw order: later layers draw on top, so expansion targets sit above gaps.
@@ -90,8 +104,7 @@ export function createBroadbandLayers(services) {
       color: '#4fe3ff',
       icon: '📡',
       source: 'FCC Earth Station List · Nov 2025',
-      labels: false, // the card names the hub
-      lod: false, // a few dozen sites: draw them all
+      ...ATLAS_POINT_OPTIONS,
     },
     services,
   );

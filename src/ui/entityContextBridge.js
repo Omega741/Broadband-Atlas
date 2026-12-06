@@ -40,6 +40,7 @@ import { heightsOf } from '../queries/heights.js';
 import {
   ADDRESS_VIEW_HEIGHT_M,
   ADDRESS_VIEW_PITCH_DEG,
+  ATLAS_POINT_LAYER_IDS,
   isSearchedAddress,
 } from '../atlas/addressView.js';
 import { t } from '../i18n/index.js';
@@ -78,15 +79,15 @@ const ADDRESS_FRAMING = Object.freeze({
   rangeM: ADDRESS_VIEW_HEIGHT_M,
   pitchDeg: ADDRESS_VIEW_PITCH_DEG,
 });
-const LAYER_FRAMING = Object.freeze({
-  'atlas-addresses': ADDRESS_FRAMING,
-});
-/** A card's own framing: its layer's, or an address a search found. */
+/**
+ * A card's own framing: a Broadband Atlas point (an address, a hub dish)
+ * is seen from the address view, and so is an address a search found.
+ */
 const cardFraming = (card) =>
-  LAYER_FRAMING[card.layerId] ??
-  (card.layerId === 'place' && isSearchedAddress(card.lat, card.lon)
+  ATLAS_POINT_LAYER_IDS.has(card.layerId) ||
+  (card.layerId === 'place' && isSearchedAddress(card.lat, card.lon))
     ? ADDRESS_FRAMING
-    : null);
+    : null;
 /**
  * Items the camera can follow: their layers follow through the camera port
  * with a key naming the item (src/data/followed.js).
@@ -190,7 +191,7 @@ export function installEntityContext({
     if (!port || !Number.isFinite(card?.lat) || !Number.isFinite(card?.lon))
       return null;
     let height = card.pinHeightM ?? card.altitudeM ?? 0;
-    // Broadband Atlas: a layer framed by LAYER_FRAMING frames from the
+    // Broadband Atlas: an item framed by cardFraming frames from the
     // ground under the item, so its range means the same at any elevation.
     if (!card.pinHeightM && !card.altitudeM && cardFraming(card)) {
       let ground = null;

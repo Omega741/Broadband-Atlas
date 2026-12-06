@@ -770,7 +770,13 @@ export function createControls({ state: layerState, services, parts, source }) {
 
       const classes = _classes();
       const counts = _classTally();
-      const chips = SATELLITE_CLASS_IDS.map((id) => {
+      // A source that narrows the catalog (Broadband Atlas: one group) gets
+      // chips only for the classes it actually loaded, and no Starlink.
+      const narrowed = Array.isArray(source?.catalogGroups);
+      const ids = narrowed
+        ? SATELLITE_CLASS_IDS.filter((id) => counts[id] > 0)
+        : SATELLITE_CLASS_IDS;
+      const chips = ids.map((id) => {
         const chip =
           id === 'starlink'
             ? _starlinkChip()

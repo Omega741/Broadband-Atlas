@@ -127,3 +127,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/*
+ * Broadband Atlas has no use for Authoring (God's Eye View's scene and story
+ * editor): its rail tab and panel are hidden. The panel stays in the page,
+ * as upstream code expects it to exist.
+ */
+.ui-rail [data-rail-item='scene-panel'],
+#scene-panel {
+  display: none !important;
+}

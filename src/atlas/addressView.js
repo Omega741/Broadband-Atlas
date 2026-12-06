@@ -42,3 +42,12 @@ export function isSearchedAddress(lat, lon) {
     SEARCHED.includes(key(lat, lon))
   );
 }
+
+/**
+ * Broadband Atlas point layers: their items are seen from the address view
+ * when clicked, searched or flown to from their card. Add new point layers
+ * here (and draw them with broadbandLayers.js ATLAS_POINT_OPTIONS).
+ */
+export const ATLAS_POINT_LAYER_IDS = Object.freeze(
+  new Set(['atlas-addresses', 'atlas-hub-dishes']),
+);
