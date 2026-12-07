@@ -27,6 +27,7 @@ import { createMapillarySource } from '../layers/streetLevel/providers/mapillary
 import { createReferenceSources } from '../sources/reference.js';
 import { createLocalAirQualityFieldSource } from '../layers/airQuality/fieldSource.js';
 import { createAtlasSatelliteSource } from '../atlas/tvSatellites.js';
+import { createAtlasCableSource } from '../atlas/usCables.js';
 export { createReferenceSources as createStandaloneReferenceSources } from '../sources/reference.js';
 
 /** Select standalone providers without starting their acquisition. */
@@ -42,8 +43,11 @@ export function createStandaloneLayerSources(
   const installationTiles = createMapTiles({
     selectDecoded: ({ military }) => ({ military }),
   });
+  const reference = createReferenceSources();
   const defaults = {
-    ...createReferenceSources(),
+    ...reference,
+    // Broadband Atlas: only the cables that come into the US (atlas/usCables.js).
+    cables: createAtlasCableSource(reference.cables),
     directions: createDirectionsSource(),
     'recent-imagery': createRecentImagerySource(),
     flights: createFlightSource(),
