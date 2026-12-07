@@ -18,6 +18,7 @@ import {
 export { localizeLayerName } from './layerNames.js';
 import { WEATHER_LIST_LAYERS } from './contextLists.js';
 import { WEATHER_PANEL_LAYER_IDS, createWeatherPanel } from './weatherPanel.js';
+import { ATLAS_PANEL_SECTIONS } from '../atlas/panelSections.js';
 import { createNewsPanel } from './newsPanel.js';
 import { watchDisplayed } from './displayWatch.js';
 import { onPanelOpening } from './rail/panelContent.js';
@@ -40,23 +41,11 @@ function lifecycleStateLabel(lifecycleState) {
 
 // Presentation order is independent of catalog registration and startup order.
 const PANEL_GROUPS = [
-  // Broadband Atlas layers (src/atlas/broadbandLayers.js) lead the panel.
-  {
-    label: msg('Broadband'),
-    ids: [
-      'atlas-states',
-      'atlas-expansion',
-      'atlas-gaps',
-      'atlas-spectrum',
-      'atlas-cox',
-      'atlas-hub-dishes',
-      'atlas-addresses',
-    ],
-  },
+  // Broadband Atlas's sections (src/atlas/panelSections.js) lead the panel.
+  ...ATLAS_PANEL_SECTIONS,
   {
     label: msg('Movement'),
     ids: [
-      'satellites',
       'flights',
       'military',
       'local-adsb',
@@ -78,7 +67,6 @@ const PANEL_GROUPS = [
       'military-installations',
       'drone-airspace',
       'local-datacenters',
-      'telegeography-submarine-cables',
       'local-dams',
       'sea-marks',
       'ski-pistes',

@@ -4892,7 +4892,6 @@
   "Broadband gaps (no wired 100/20)": "פערי פס רחב (ללא 100/20 קווי)",
   "Spectrum coverage": "כיסוי Spectrum",
   "Cox coverage": "כיסוי Cox",
-  "Broadband": "פס רחב",
   "Search places, addresses and layers on the map": "חפשו מקומות, כתובות ושכבות במפה",
   "Search places, addresses, layers…  ·  > for commands": "חפשו מקומות, כתובות ושכבות… · > לפקודות",
   "Addresses (zoom in)": "כתובות (התקרבו)",
@@ -4904,5 +4903,7 @@
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "מקורות: ‏FCC Broadband Data Collection (יוני 2026) · ‏National Address Database דרך Overture Maps",
   "Explore Nebraska": "סיירו בנברסקה",
   "Explore Arizona": "סיירו באריזונה",
-  "View the whole US": "הצגת כל ארה״ב"
+  "View the whole US": "הצגת כל ארה״ב",
+  "Boundaries": "גבולות",
+  "Addresses": "כתובות"
 }

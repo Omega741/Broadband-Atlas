@@ -4892,7 +4892,6 @@
   "Broadband gaps (no wired 100/20)": "Lacunas de banda larga (sem 100/20 com fio)",
   "Spectrum coverage": "Cobertura da Spectrum",
   "Cox coverage": "Cobertura da Cox",
-  "Broadband": "Banda larga",
   "Search places, addresses and layers on the map": "Pesquisar lugares, endereços e camadas no mapa",
   "Search places, addresses, layers…  ·  > for commands": "Pesquisar lugares, endereços, camadas…  ·  > para comandos",
   "Addresses (zoom in)": "Endereços (aproxime o zoom)",
@@ -4904,5 +4903,7 @@
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Fontes: FCC Broadband Data Collection (junho de 2026) · National Address Database via Overture Maps",
   "Explore Nebraska": "Explorar Nebraska",
   "Explore Arizona": "Explorar o Arizona",
-  "View the whole US": "Ver todos os EUA"
+  "View the whole US": "Ver todos os EUA",
+  "Boundaries": "Limites",
+  "Addresses": "Endereços"
 }

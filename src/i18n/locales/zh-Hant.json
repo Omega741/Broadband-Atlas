@@ -4674,7 +4674,6 @@
   "Broadband gaps (no wired 100/20)": "寬帶缺口（無有線 100/20）",
   "Spectrum coverage": "Spectrum 覆蓋範圍",
   "Cox coverage": "Cox 覆蓋範圍",
-  "Broadband": "寬帶",
   "Search places, addresses and layers on the map": "在地圖上搜索地點、地址和圖層",
   "Search places, addresses, layers…  ·  > for commands": "搜索地點、地址、圖層…  ·  > 輸入命令",
   "Addresses (zoom in)": "地址（請放大）",
@@ -4686,5 +4685,7 @@
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "來源：FCC Broadband Data Collection（2026 年 6 月）· 經由 Overture Maps 的 National Address Database",
   "Explore Nebraska": "探索內布拉斯加州",
   "Explore Arizona": "探索亞利桑那州",
-  "View the whole US": "查看全美"
+  "View the whole US": "查看全美",
+  "Boundaries": "邊界",
+  "Addresses": "地址"
 }

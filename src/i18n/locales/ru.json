@@ -5001,7 +5001,6 @@
   "Broadband gaps (no wired 100/20)": "Пробелы в широкополосном доступе (нет проводного 100/20)",
   "Spectrum coverage": "Покрытие Spectrum",
   "Cox coverage": "Покрытие Cox",
-  "Broadband": "Широкополосный доступ",
   "Search places, addresses and layers on the map": "Поиск мест, адресов и слоёв на карте",
   "Search places, addresses, layers…  ·  > for commands": "Поиск мест, адресов, слоёв…  ·  > для команд",
   "Addresses (zoom in)": "Адреса (приблизьте карту)",
@@ -5013,5 +5012,7 @@
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "Источники: FCC Broadband Data Collection (июнь 2026) · National Address Database через Overture Maps",
   "Explore Nebraska": "Исследовать Небраску",
   "Explore Arizona": "Исследовать Аризону",
-  "View the whole US": "Показать все США"
+  "View the whole US": "Показать все США",
+  "Boundaries": "Границы",
+  "Addresses": "Адреса"
 }

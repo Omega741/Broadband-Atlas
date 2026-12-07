@@ -5219,7 +5219,6 @@
   "Broadband gaps (no wired 100/20)": "فجوات النطاق العريض (لا يوجد 100/20 سلكي)",
   "Spectrum coverage": "تغطية Spectrum",
   "Cox coverage": "تغطية Cox",
-  "Broadband": "النطاق العريض",
   "Search places, addresses and layers on the map": "ابحث عن الأماكن والعناوين والطبقات على الخريطة",
   "Search places, addresses, layers…  ·  > for commands": "ابحث عن الأماكن والعناوين والطبقات… · > للأوامر",
   "Addresses (zoom in)": "العناوين (قم بالتكبير)",
@@ -5231,5 +5230,7 @@
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "المصادر: ‏FCC Broadband Data Collection (يونيو 2026) · ‏National Address Database عبر Overture Maps",
   "Explore Nebraska": "استكشف نبراسكا",
   "Explore Arizona": "استكشف أريزونا",
-  "View the whole US": "عرض الولايات المتحدة كاملة"
+  "View the whole US": "عرض الولايات المتحدة كاملة",
+  "Boundaries": "الحدود",
+  "Addresses": "العناوين"
 }

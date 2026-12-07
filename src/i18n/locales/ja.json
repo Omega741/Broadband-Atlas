@@ -4674,7 +4674,6 @@
   "Broadband gaps (no wired 100/20)": "ブロードバンド空白地域（有線 100/20 なし）",
   "Spectrum coverage": "Spectrum のカバー範囲",
   "Cox coverage": "Cox のカバー範囲",
-  "Broadband": "ブロードバンド",
   "Search places, addresses and layers on the map": "地図上の場所・住所・レイヤーを検索",
   "Search places, addresses, layers…  ·  > for commands": "場所・住所・レイヤーを検索…  ·  > でコマンド",
   "Addresses (zoom in)": "住所（ズームイン）",
@@ -4686,5 +4685,7 @@
   "Sources: FCC Broadband Data Collection (June 2026) · National Address Database via Overture Maps": "出典：FCC Broadband Data Collection（2026年6月）· Overture Maps経由のNational Address Database",
   "Explore Nebraska": "ネブラスカ州を見る",
   "Explore Arizona": "アリゾナ州を見る",
-  "View the whole US": "米国全体を表示"
+  "View the whole US": "米国全体を表示",
+  "Boundaries": "境界",
+  "Addresses": "住所"
 }
