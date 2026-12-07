@@ -20,6 +20,10 @@
    The Cesium token for 3D cities goes in .env (CESIUM_ION_TOKEN) instead. */
 #key-setup-chip,
 
+/* Smart layers switch: Smart Layers manages no layer in the Atlas
+   (src/standalone/tools.js) */
+#smart-layers-row,
+
 /* Data Library: catalog of extra upstream data packs */
 .data-library-footer {
   display: none !important;

@@ -16,6 +16,10 @@ export function createStandaloneTools(options) {
         }),
       },
     },
+    // Broadband Atlas: no Smart Layers. Every layer stays as the person set
+    // it (the Addresses layer shows itself by zoom on its own); its switch is
+    // hidden in public/atlas.css.
+    smartLayers: { eligible: () => false },
     ...options,
     voice: {
       supportedProviders: ['openai', 'gemini'],
